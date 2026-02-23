@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDFSnap - Choose Your Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/design-system.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/footer.css">
+    <style>
+        /* Pricing Card Hover Effects */
+        .pricing-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Premium Card Hover Effects */
+        .premium-card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .premium-card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(239, 68, 68, 0.2), 0 10px 20px rgba(168, 85, 247, 0.1);
+        }
+
+        /* Glitter effect for premium card */
+        .premium-card-hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.8s ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+            border-radius: inherit;
+        }
+        
+        .premium-card-hover:hover::after {
+            left: 100%;
+        }
+
+        /* Ensure content stays above glitter */
+        .premium-card-hover > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Premium button hover effect */
+        .premium-upgrade-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .premium-upgrade-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+        }
+        
+        .premium-upgrade-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Billing Toggle Styles */
+        .billing-toggle {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .billing-toggle.active {
+            background-color: var(--color-bg-tertiary) !important;
+            color: var(--color-text-primary) !important;
+        }
+
+        .billing-toggle:not(.active) {
+            background-color: transparent !important;
+            color: var(--color-text-secondary) !important;
+        }
+
+        .billing-toggle:not(.active):hover {
+            color: var(--color-text-primary) !important;
+        }
+    </style>
+    <script src="/js/auth.js"></script>
+    <script src="/js/auth.js" type="module"></script>
+    <script src="/js/navigation.js" type="module"></script>
+    <script src="/js/themeToggle.js" defer></script>
+    <script src="pricing.js"></script>
+</head>
+<body class="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] min-h-screen flex flex-col transition-colors duration-300">
+    <!-- Navigation will be injected here -->
+    <div id="nav-placeholder"></div>
+
+    <!-- Pricing Section -->
+    <main class="max-w-7xl mx-auto px-6 py-16 pb-64 flex-grow">
+        <!-- Header -->
+        <div class="text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-8">Choose your ideal plan</h1>
+            
+            <!-- Billing Toggle -->
+            <div class="inline-flex rounded-lg bg-[var(--color-bg-secondary)] p-1 border border-[var(--color-border)]">
+                <button type="button" class="px-4 py-2 rounded-lg billing-toggle active" data-billing="monthly">
+                    Monthly billing
+                </button>
+                <button type="button" class="px-4 py-2 rounded-lg billing-toggle" data-billing="annual">
+                    Annual billing
+                </button>
+            </div>
+        </div>
+
+        <!-- Pricing Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+            <!-- Essential Card -->
+            <div class="pricing-card bg-[var(--color-bg-secondary)] rounded-xl p-8 border border-[var(--color-border)] flex flex-col">
+                <h2 class="text-2xl font-bold mb-4">Essential</h2>
+                <div class="text-4xl font-bold mb-6">Free</div>
+                <ul class="space-y-4 mb-8 flex-grow">
+                    <li class="flex items-center text-[var(--color-text-secondary)]">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                        </svg>
+                        Basic editing
+                    </li>
+                    <li class="flex items-center text-[var(--color-text-secondary)]">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                        </svg>
+                        Limited conversions
+                    </li>
+                </ul>
+                <button data-plan="essential" class="w-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white rounded-lg px-6 py-3 transition-colors mt-auto">
+                    Try for free
+                </button>
+            </div>
+
+            <!-- Premium Card -->
+            <div class="premium-box premium-card-hover relative flex flex-col">
+                <h2 class="text-2xl font-bold mb-4">Premium</h2>
+                <div class="text-4xl font-bold mb-2">
+                    <span class="monthly-price">€5</span>
+                    <span class="annual-price hidden">€48</span>
+                    <span class="text-xl text-[var(--color-text-tertiary)]">
+                        <span class="monthly-price">/month</span>
+                        <span class="annual-price hidden">/year</span>
+                    </span>
+                </div>
+                <div class="annual-price hidden text-green-400 mb-4">Save 20% with annual billing</div>
+                <ul class="space-y-4 mb-8 flex-grow">
+                    <li class="flex items-center text-[var(--color-text-secondary)]">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                        </svg>
+                        All tools
+                    </li>
+                    <li class="flex items-center text-[var(--color-text-secondary)]">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                        </svg>
+                        Unlimited files
+                    </li>
+                    <li class="flex items-center text-[var(--color-text-secondary)]">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                        </svg>
+                        Email support
+                    </li>
+                </ul>
+                <button data-plan="premium" class="w-full premium-button mt-auto relative overflow-hidden group">
+                    <span class="relative z-10">Upgrade to Premium</span>
+                    <!-- Glitter effect -->
+                    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Business Card -->
+            <div class="pricing-card bg-[var(--color-bg-secondary)] rounded-xl p-8 border border-[var(--color-border)] flex flex-col">
+                <h2 class="text-2xl font-bold mb-4">Business</h2>
+                <div class="text-4xl font-bold mb-6">Contact sales</div>
+                <div class="space-y-4 mb-8 flex-grow">
+                    <input type="text" placeholder="Name (optional)" class="w-full bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] rounded-lg px-4 py-2 text-[var(--color-text-primary)] placeholder-[var(--color-text-tertiary)]">
+                    <input type="email" placeholder="Email (optional)" class="w-full bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] rounded-lg px-4 py-2 text-[var(--color-text-primary)] placeholder-[var(--color-text-tertiary)]">
+                </div>
+                <button data-plan="business" class="w-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white rounded-lg px-6 py-3 transition-colors mt-auto">
+                    Contact
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Comparison Section -->
+    <section class="max-w-7xl mx-auto px-6 -mt-32 mb-16">
+        <div class="flex justify-center mt-6 mb-6">
+            <button id="compare-toggle" class="w-full md:w-auto md:min-w-[400px] lg:min-w-[500px] inline-flex items-center justify-center gap-3 px-8 py-4 text-2xl font-semibold text-[var(--color-text-secondary)] bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl transition duration-300 hover:bg-[var(--color-bg-tertiary)] hover:border-[var(--color-primary)]/50 group">
+                Compare the plans
+                <svg class="w-7 h-7 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Comparison Table Container -->
+        <div id="comparison-table" class="hidden mt-6">
+            <div class="bg-[var(--color-bg-secondary)]/50 backdrop-blur-sm rounded-2xl p-8 border border-[var(--color-border)]">
+                <div class="overflow-x-auto min-w-[850px]">
+                    <table class="w-full border-collapse table-fixed">
+                        <thead>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <th class="text-left px-4 py-3 w-[250px] border-r border-[var(--color-border)]"></th>
+                                <th class="px-4 py-3 text-center border-r border-[var(--color-border)]">
+                                    <div class="text-xl font-bold">Essential</div>
+                                    <div class="text-lg">Free</div>
+                                </th>
+                                <th class="px-4 py-3 text-center bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]">
+                                    <div class="text-xl font-bold">Premium</div>
+                                    <div class="text-lg">€5 /month</div>
+                                </th>
+                                <th class="px-4 py-3 text-center">
+                                    <div class="text-xl font-bold">Business</div>
+                                    <div class="text-lg">Contact sales</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Conversions</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">Limited</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]">
+                                    <span class="flex justify-center text-[var(--color-success)]">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                                    </span>
+                                    <span class="block text-xs text-[var(--color-text-secondary)] mt-1">Unlimited</span>
+                                </td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle">—</td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">File storage</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">100MB</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]">5GB</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle">Custom / Contact</td>
+                            </tr>
+                            <tr class="border-t border-[var(--color-border)]">
+                                <td class="text-left px-4 pt-5 pb-2 text-sm text-[var(--color-text-tertiary)] font-semibold uppercase tracking-wide" colspan="4">eSignature Details</td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Basic e-signature <span class="block text-xs text-[var(--color-text-tertiary)]">Image + audit trail</span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Certified PDF signature <span class="block text-xs text-[var(--color-text-tertiary)]">DSS PAdES (with cert)</span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Time-stamped signature <span class="block text-xs text-[var(--color-text-tertiary)]">DSS + external TSA</span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">EU Advanced Signature <span class="block text-xs text-[var(--color-text-tertiary)]">DSS with smartcard or HSM</span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                            <tr class="border-t border-[var(--color-border)]">
+                                <td class="text-left px-4 pt-5 pb-2 text-sm text-[var(--color-text-tertiary)] font-semibold uppercase tracking-wide" colspan="4">Other Features</td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">AI Autofill</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">Limited</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]">
+                                    <svg class="w-6 h-6 mx-auto text-[var(--color-success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Unlimited
+                                </td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle">
+                                    <svg class="w-6 h-6 mx-auto text-[var(--color-success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Unlimited
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Team members</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle">
+                                    <svg class="w-6 h-6 mx-auto text-[var(--color-success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Included
+                                </td>
+                            </tr>
+                            <!-- Applications Section -->
+                            <tr class="border-t border-[var(--color-border)]">
+                                <td class="text-left px-4 pt-5 pb-2 text-sm text-[var(--color-text-tertiary)] font-semibold uppercase tracking-wide" colspan="4">Applications</td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Web</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Desktop</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                            <!-- Experience Section -->
+                            <tr class="border-t border-[var(--color-border)]">
+                                <td class="text-left px-4 pt-5 pb-2 text-sm text-[var(--color-text-tertiary)] font-semibold uppercase tracking-wide" colspan="4">Experience</td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Notifications and reminders</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Custom branding</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Templates</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Customizable fields to collect info</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                            <!-- Services Section -->
+                            <tr class="border-t border-[var(--color-border)]">
+                                <td class="text-left px-4 pt-5 pb-2 text-sm text-[var(--color-text-tertiary)] font-semibold uppercase tracking-wide" colspan="4">Services</td>
+                            </tr>
+                            <tr class="border-b border-[var(--color-border)]">
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Technical support</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">By email</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]">By email</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle">Exclusive support</td>
+                            </tr>
+                            <tr> <!-- Last row, no bottom border -->
+                                <td class="text-left px-4 py-3 text-sm font-normal border-r border-[var(--color-border)]">Exclusive servers</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle bg-[var(--color-primary-bg)] border-x border-[var(--color-primary)]/50 border-r border-[var(--color-border)]">—</td>
+                                <td class="px-4 py-3 text-sm font-normal text-center align-middle"><span class="flex justify-center text-[var(--color-success)]"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg></span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="max-w-4xl mx-auto px-6 py-16 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-[var(--color-text-primary)] mb-4">The security of your data is our priority</h2>
+        <p class="text-sm text-[var(--color-text-secondary)] max-w-xl mx-auto mb-6">
+            In addition to encrypting data in transit and at rest, we operate in accordance with industry-accepted standards, regulations, and certifications.
+        </p>
+        <a href="#" class="text-sm text-[var(--color-link)] hover:underline">Learn more about security</a>
+
+        <!-- Logo Placeholders -->
+        <div class="flex justify-center gap-4 flex-wrap mt-8">
+            <!-- Placeholder for ISO / eIDAS / GDPR etc. logos -->
+            <div class="w-24 h-12 bg-[var(--color-bg-secondary)]/50 rounded-lg shadow flex items-center justify-center text-xs text-[var(--color-text-tertiary)]">Logo</div>
+            <div class="w-24 h-12 bg-[var(--color-bg-secondary)]/50 rounded-lg shadow flex items-center justify-center text-xs text-[var(--color-text-tertiary)]">Logo</div>
+            <div class="w-24 h-12 bg-[var(--color-bg-secondary)]/50 rounded-lg shadow flex items-center justify-center text-xs text-[var(--color-text-tertiary)]">Logo</div>
+            <div class="w-24 h-12 bg-[var(--color-bg-secondary)]/50 rounded-lg shadow flex items-center justify-center text-xs text-[var(--color-text-tertiary)]">Logo</div>
+            <div class="w-24 h-12 bg-[var(--color-bg-secondary)]/50 rounded-lg shadow flex items-center justify-center text-xs text-[var(--color-text-tertiary)]">Logo</div>
+            <div class="w-24 h-12 bg-[var(--color-bg-secondary)]/50 rounded-lg shadow flex items-center justify-center text-xs text-[var(--color-text-tertiary)]">Logo</div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-[var(--color-bg-primary)]">
+        <div class="max-w-2xl mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-[var(--color-text-primary)] text-center mb-8">Frequently Asked Questions</h2>
+            <div class="space-y-0 divide-y divide-[var(--color-border)]">
+
+                <!-- FAQ Item 1 -->
+                <details class="group py-4 marker:content-none">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="text-lg font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-link)] transition-colors">Can I try it before subscribing?</span>
+                        <svg class="w-5 h-5 text-[var(--color-text-secondary)] transform transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="pt-3 text-base text-[var(--color-text-secondary)]">
+                        Yes! We offer a free Essential plan with basic features. You can upgrade anytime if you need more advanced tools or higher limits.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="group py-4 marker:content-none">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="text-lg font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-link)] transition-colors">Are there any discounts?</span>
+                        <svg class="w-5 h-5 text-[var(--color-text-secondary)] transform transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="pt-3 text-base text-[var(--color-text-secondary)]">
+                        We offer a discount on our Premium plan if you choose annual billing. Check the toggle above the pricing cards for details.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="group py-4 marker:content-none">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="text-lg font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-link)] transition-colors">Can I cancel my subscription?</span>
+                        <svg class="w-5 h-5 text-[var(--color-text-secondary)] transform transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="pt-3 text-base text-[var(--color-text-secondary)]">
+                        Absolutely. You can cancel your subscription at any time from your account settings. You will retain access to Premium features until the end of your current billing period.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="group py-4 marker:content-none">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="text-lg font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-link)] transition-colors">What payment methods are accepted?</span>
+                        <svg class="w-5 h-5 text-[var(--color-text-secondary)] transform transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="pt-3 text-base text-[var(--color-text-secondary)]">
+                        We accept major credit cards (Visa, Mastercard, American Express) and PayPal.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 5 -->
+                <details class="group py-4 marker:content-none">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="text-lg font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-link)] transition-colors">Can I share a single bill for multiple users?</span>
+                        <svg class="w-5 h-5 text-[var(--color-text-secondary)] transform transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="pt-3 text-base text-[var(--color-text-secondary)]">
+                        Our Business plan allows for multiple users under a single account with centralized billing. Please contact sales for more details.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 6 -->
+                <details class="group py-4 marker:content-none">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="text-lg font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-link)] transition-colors">Do you issue invoices?</span>
+                        <svg class="w-5 h-5 text-[var(--color-text-secondary)] transform transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="pt-3 text-base text-[var(--color-text-secondary)]">
+                        Yes, invoices are automatically generated for all paid subscriptions and can be accessed from your account dashboard.
+                    </div>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer will be injected here -->
+    <div id="footer"></div>
+
+    <script type="module">
+        import { getCurrentUser, updateNavigation } from '/js/auth.js';
+        import { maybeStoreRedirectUrl } from '/js/redirect.js';
+        import { initNavigation } from '/js/navigation.js';
+        import { initTheme } from '/js/theme.js';
+        import { initHomeNav } from '/js/homeNavLogic.js';
+
+        // Load and initialize navbar
+        async function initializeNavbar() {
+            const navbar = document.getElementById('nav-placeholder');
+            if (navbar) {
+                // Load navbar HTML
+                const navHtml = await fetch('/components/homeNav.html').then(r => r.text());
+                navbar.innerHTML = navHtml;
+
+                // Initialize navigation and navbar functionality
+                initNavigation();
+                initTheme();
+                initHomeNav();
+                
+                // Check and update auth state
+                const user = getCurrentUser();
+                if (user) {
+                    console.log('User found, updating navigation...');
+                    updateNavigation();
+                }
+            }
+        }
+
+        // Initialize everything
+        initializeNavbar().then(() => {
+            console.log('Navbar initialized');
+            maybeStoreRedirectUrl();
+            
+            // Load footer
+            fetch('/footer.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('footer').innerHTML = html;
+                })
+                .catch(error => console.error('Error loading footer:', error));
+        }).catch(error => {
+            console.error('Error initializing navbar:', error);
+        });
+    </script>
+</body>
+</html> 
+
+
+
+
+
+
+
+
+
+

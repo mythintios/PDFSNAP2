@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="nl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDFSnap - Account</title>
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+</head>
+<body>
+  <div class="flex h-screen">
+    <div id="navbar"></div>
+    <main class="dashboard-page flex-1 overflow-y-auto p-8">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h1 class="text-2xl font-bold">Mijn Account</h1>
+          <p class="dashboard-text-secondary mt-1">Beheer je profiel en instellingen</p>
+        </div>
+        <a href="/index.html" class="h-10 w-10 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 hover:text-red-400 transition-colors">
+          <span class="text-xl">✖️</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Profile Section -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Basic Info -->
+          <div class="dashboard-card p-6 rounded-lg border border-slate-200 dark:border-slate-700">
+            <h2 class="text-lg font-semibold mb-4">Profiel Informatie</h2>
+            <div class="flex items-start gap-4">
+              <div class="w-20 h-20 rounded-full flex items-center justify-center text-2xl font-semibold 
+                          bg-[var(--color-primary-light)] text-[var(--color-primary)]"
+                   id="profile-initial">
+                L
+              </div>
+              <div class="flex-1 space-y-4">
+                <div>
+                  <label class="block text-sm font-medium dashboard-text-secondary mb-1">Email</label>
+                  <div class="flex items-center gap-2">
+                    <input type="email" id="account-email" readonly
+                      class="dashboard-input w-full px-3 py-2 rounded-lg" />
+                    <button class="dashboard-icon-button p-2" onclick="alert('Email wijzigen komt binnenkort beschikbaar!')">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Wachtwoord</label>
+                  <button class="dashboard-button-text text-sm font-medium" onclick="alert('Wachtwoord wijzigen komt binnenkort beschikbaar!')">
+                    Wachtwoord wijzigen
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preferences -->
+          <div class="dashboard-card p-6 rounded-lg border border-slate-200 dark:border-slate-700">
+            <h2 class="text-lg font-semibold mb-4">Voorkeuren</h2>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                <div>
+                  <h3 class="font-medium dashboard-text-primary">Email notificaties</h3>
+                  <p class="text-sm dashboard-text-secondary">Ontvang updates over je account</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" class="sr-only peer" checked>
+                  <div class="w-11 h-6 rounded-full peer bg-slate-300 dark:bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 peer-checked:bg-red-500 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                </label>
+              </div>
+              <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                <div>
+                  <h3 class="font-medium dashboard-text-primary">Taal</h3>
+                  <p class="text-sm dashboard-text-secondary">Kies je voorkeurstaal</p>
+                </div>
+                <select class="px-3 py-2 rounded-lg dashboard-input border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                  <option value="nl">Nederlands</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data & Privacy -->
+          <div class="dashboard-card p-6 rounded-lg border border-slate-200 dark:border-slate-700">
+            <h2 class="text-lg font-semibold mb-4">Data & Privacy</h2>
+            <div class="space-y-4">
+              <button class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/50 group border border-slate-200 dark:border-slate-700">
+                <div class="text-left">
+                  <h3 class="font-medium group-hover:text-red-500">Download je data</h3>
+                  <p class="text-sm dashboard-text-secondary">Download een kopie van je persoonlijke data</p>
+                </div>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+              </button>
+              <button class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 group border border-red-200 dark:border-red-800">
+                <div class="text-left">
+                  <h3 class="font-medium text-red-600 dark:text-red-400">Account verwijderen</h3>
+                  <p class="text-sm text-red-500 dark:text-red-400">Verwijder je account en alle data permanent</p>
+                </div>
+                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscription Section -->
+        <div class="space-y-6">
+          <!-- Current Plan -->
+          <div class="dashboard-card p-6 rounded-lg border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-semibold">Huidig Plan</h2>
+              <span class="dashboard-badge px-3 py-1 text-sm font-medium rounded-full">Gratis</span>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center gap-3 text-sm">
+                <svg class="w-5 h-5 text-[var(--color-success)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>5 PDF's per maand</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm">
+                <svg class="w-5 h-5 text-[var(--color-success)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Basis PDF tools</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm">
+                <svg class="w-5 h-5 text-[var(--color-success)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>100MB opslag</span>
+              </div>
+            </div>
+            <button class="dashboard-button-primary w-full mt-6 py-2 px-4 rounded-lg">
+              Upgrade naar Premium
+            </button>
+          </div>
+
+          <!-- Usage -->
+          <div class="dashboard-card p-6 rounded-lg border border-slate-200 dark:border-slate-700">
+            <h2 class="text-lg font-semibold mb-4">Gebruik deze maand</h2>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-slate-500 dark:text-slate-400">PDF's verwerkt</span>
+                  <span class="font-medium">3/5</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+                  <div class="bg-red-500 h-2 rounded-full" style="width: 60%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-slate-500 dark:text-slate-400">Opslag gebruikt</span>
+                  <span class="font-medium">45/100 MB</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+                  <div class="bg-red-500 h-2 rounded-full" style="width: 45%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+  import { initTheme } from '/js/theme.js';
+  import { initDashboardNav } from '/js/dashboardNavLogic.js';
+  import { init } from '/dashboard/account.js';
+
+  async function initializeNavbar() {
+    const navbar = document.getElementById('navbar');
+    if (!navbar) {
+      console.error('[AccountPage] Navbar container niet gevonden');
+      return;
+    }
+
+    try {
+      const navHtml = await fetch('/components/dashboardNav.html').then(r => r.text());
+      // Nu de --ignore vlag wordt gebruikt, zouden er geen live-server scripts meer in navHtml moeten zitten.
+      
+      navbar.innerHTML = ''; // Eerst leegmaken
+      navbar.insertAdjacentHTML('beforeend', navHtml); // Direct injecteren
+      console.log("[AccountPage] Navbar HTML (hopelijk zonder live-server scripts) injected.");
+      
+      initTheme();
+      initDashboardNav();
+
+    } catch (error) {
+      console.error('[AccountPage] Error loading navbar:', error);
+      navbar.innerHTML = '<div class="p-4 text-red-500">Error loading navigation: ' + error.message + '</div>';
+    }
+  }
+
+  async function initialize() {
+    try {
+      // Verwijder de debug container als die bestaat
+      const debugContainer = document.getElementById('account-page-debug-container');
+      if (debugContainer) {
+        debugContainer.remove();
+      }
+      await initializeNavbar();
+      // DOMContentLoaded is hier niet strikt nodig als account.js correct `export async function init()` gebruikt
+      // en we wachten op initializeNavbar().
+        if (typeof init === "function") {
+        init(); // Roep de init functie van account.js aan
+        }
+    } catch (error) {
+      console.error('Initialization error on Account page', error);
+    }
+  }
+
+  initialize();
+</script>
+
+  
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

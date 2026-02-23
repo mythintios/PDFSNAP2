@@ -1,0 +1,20 @@
+{
+  "name": "PDFSnap",
+  "short_name": "PDFSnap",
+  "start_url": "/public/index.html",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#ef4444",
+  "icons": [
+    {
+      "src": "/public/assets/logo-icon-final.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/public/assets/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

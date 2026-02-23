@@ -1,0 +1,7 @@
+# Ignore .env file with secrets
+Backend/.env
+
+# Optional but smart:
+node_modules/
+.DS_Store
+*.log

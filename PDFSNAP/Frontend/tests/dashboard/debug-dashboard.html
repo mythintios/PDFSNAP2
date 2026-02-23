@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="nl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDFSnap - Dashboard Debug</title>
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .debug-info {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 12px;
+      z-index: 9999;
+      max-width: 300px;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100">
+  <div id="debug-info" class="debug-info">
+    <div>Debug Info:</div>
+    <div id="debug-log"></div>
+  </div>
+  
+  <div class="flex h-screen">
+    <div id="navbar">
+      <div class="p-4 text-yellow-600">Loading navigation...</div>
+    </div>
+    <main class="dashboard-page flex-1 overflow-y-auto p-8">
+      <h1>Dashboard Debug Page</h1>
+      <p>This page is for debugging the dashboard navigation loading.</p>
+    </main>
+  </div>
+
+  <script>
+    function debugLog(message) {
+      const debugElement = document.getElementById('debug-log');
+      const timestamp = new Date().toLocaleTimeString();
+      debugElement.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+      console.log(`[DEBUG] ${message}`);
+    }
+
+    // Set up fake user for testing
+    localStorage.setItem('currentUser', JSON.stringify({
+      email: 'test@example.com',
+      name: 'Test User'
+    }));
+
+    debugLog('Starting dashboard debug...');
+
+    async function testNavbarLoading() {
+      debugLog('Testing navbar loading...');
+      
+      const navbar = document.getElementById('navbar');
+      if (!navbar) {
+        debugLog('ERROR: Navbar container not found');
+        return;
+      }
+
+      try {
+        debugLog('Fetching dashboardNav.html...');
+        const response = await fetch('/components/dashboardNav.html');
+        debugLog(`Fetch response status: ${response.status}`);
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const navHtml = await response.text();
+        debugLog(`Received HTML length: ${navHtml.length}`);
+        debugLog(`First 100 chars: ${navHtml.substring(0, 100)}`);
+
+        // Simple injection without complex parsing
+        navbar.innerHTML = navHtml;
+        debugLog('Navigation HTML injected successfully');
+
+        // Check if navigation elements are present
+        const navLinks = navbar.querySelectorAll('.nav-link');
+        debugLog(`Found ${navLinks.length} navigation links`);
+
+        // Set active link
+        const currentPath = window.location.pathname;
+        debugLog(`Current path: ${currentPath}`);
+        
+        navLinks.forEach((link, index) => {
+          const href = link.getAttribute('href');
+          debugLog(`Link ${index}: ${href}`);
+          
+          if (href === currentPath || (currentPath.includes('debug-dashboard') && href.includes('dashboard.html'))) {
+            link.classList.add('bg-red-500', 'text-white');
+            debugLog(`Set active: ${href}`);
+          }
+        });
+
+      } catch (error) {
+        debugLog(`ERROR: ${error.message}`);
+        navbar.innerHTML = `<div class="p-4 text-red-500">Error: ${error.message}</div>`;
+      }
+    }
+
+    // Run the test when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      debugLog('DOM loaded, starting navbar test...');
+      testNavbarLoading();
+    });
+  </script>
+</body>
+</html>

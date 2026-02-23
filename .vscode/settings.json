@@ -1,0 +1,13 @@
+{
+    
+        "workbench.activityBar.location": "default",
+        "explorer.confirmDelete": false,
+        "chat.commandCenter.enabled": false,
+        "workbench.editor.empty.hint": "hidden",
+        "livePreview.notifyOnOpenLooseFile": false,
+        "editor.minimap.enabled": false,
+        "liveServer.settings.donotVerifyTags": true,
+        "liveServer.settings.donotShowInfoMsg": true,
+        "liveServer.settings.root": "/public",
+        "files.autoSave": "afterDelay"
+}

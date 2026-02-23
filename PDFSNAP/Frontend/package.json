@@ -1,0 +1,28 @@
+{
+  "name": "pdfsnap-frontend",
+  "version": "1.0.0",
+  "description": "PDFSnap Frontend Application",
+  "main": "index.html",
+  "scripts": {
+    "test": "vitest",
+    "test:run": "vitest run",
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "auth0-js": "^9.20.0",
+    "pdfjs-dist": "^5.4.149"
+  },
+  "devDependencies": {
+    "@vitest/ui": "^1.0.0",
+    "jsdom": "^27.0.0",
+    "vitest": "^1.0.0"
+  },
+  "keywords": [
+    "pdf",
+    "auth0",
+    "frontend"
+  ],
+  "author": "",
+  "license": "ISC"
+}

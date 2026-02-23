@@ -1,0 +1,194 @@
+<div id="file-operations-nav" class="w-full bg-slate-800/50 py-3 px-4 border-b border-slate-700/30">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <!-- File Info -->
+      <div class="flex items-center gap-3">
+        <div id="file-icon" class="w-10 h-10 bg-slate-700/50 rounded-lg flex items-center justify-center">
+          <svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div>
+          <h2 id="file-name" class="text-white font-medium">document.pdf</h2>
+          <p id="file-info" class="text-slate-400 text-sm">PDF • 2.4 MB • Last modified 2 days ago</p>
+        </div>
+      </div>
+      
+      <!-- File Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Primary Actions -->
+        <div id="primary-actions" class="flex items-center gap-2">
+          <button class="btn-primary flex items-center gap-2 px-4 py-2 rounded-lg bg-[#B22222] hover:bg-[#8B0000] text-white transition-colors shadow-lg shadow-red-900/20">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download
+          </button>
+          <button class="btn-secondary flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+            </svg>
+            Share
+          </button>
+        </div>
+        
+        <!-- Secondary Actions Dropdown -->
+        <div class="relative">
+          <button id="secondary-actions-button" class="dashboard-button p-2 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+            </svg>
+          </button>
+          <div id="secondary-actions-dropdown" class="hidden absolute right-0 mt-2 w-48 dashboard-menu rounded-lg shadow-xl py-2 z-10">
+            <button class="dashboard-menu-item w-full flex items-center gap-2 px-4 py-2.5 text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              Rename
+            </button>
+            <button class="dashboard-menu-item w-full flex items-center gap-2 px-4 py-2.5 text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+              </svg>
+              Duplicate
+            </button>
+            <button class="dashboard-menu-item w-full flex items-center gap-2 px-4 py-2.5 text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Mark as Favorite
+            </button>
+            <hr class="my-2 border-slate-700/50" />
+            <button class="dashboard-menu-item w-full flex items-center gap-2 px-4 py-2.5 text-base text-red-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  // File operations navigation logic
+  document.addEventListener('DOMContentLoaded', () => {
+    const secondaryActionsButton = document.getElementById('secondary-actions-button');
+    const secondaryActionsDropdown = document.getElementById('secondary-actions-dropdown');
+    
+    // Toggle secondary actions dropdown
+    secondaryActionsButton?.addEventListener('click', () => {
+      secondaryActionsDropdown.classList.toggle('hidden');
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!secondaryActionsButton?.contains(e.target) && !secondaryActionsDropdown?.contains(e.target)) {
+        secondaryActionsDropdown?.classList.add('hidden');
+      }
+    });
+    
+    // Update file info based on current file
+    function updateFileInfo(fileData) {
+      const fileName = document.getElementById('file-name');
+      const fileInfo = document.getElementById('file-info');
+      const fileIcon = document.getElementById('file-icon');
+      
+      if (!fileName || !fileInfo || !fileIcon) return;
+      
+      if (fileData) {
+        fileName.textContent = fileData.name || 'document.pdf';
+        
+        // Format file size
+        const fileSize = fileData.size ? formatFileSize(fileData.size) : '2.4 MB';
+        
+        // Format last modified date
+        const lastModified = fileData.lastModified ? formatDate(fileData.lastModified) : '2 days ago';
+        
+        fileInfo.textContent = `${fileData.type || 'PDF'} • ${fileSize} • Last modified ${lastModified}`;
+        
+        // Update icon based on file type
+        updateFileIcon(fileData.type);
+      }
+    }
+    
+    // Format file size
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+    
+    // Format date
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const now = new Date();
+      const diffTime = Math.abs(now - date);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      if (diffDays === 1) return 'yesterday';
+      if (diffDays < 7) return `${diffDays} days ago`;
+      if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
+      if (diffDays < 365) return `${Math.floor(diffDays / 30)} months ago`;
+      
+      return `${Math.floor(diffDays / 365)} years ago`;
+    }
+    
+    // Update file icon based on file type
+    function updateFileIcon(fileType) {
+      const fileIcon = document.getElementById('file-icon');
+      if (!fileIcon) return;
+      
+      // Default icon (PDF)
+      let iconPath = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />';
+      
+      // Update icon based on file type
+      if (fileType) {
+        switch (fileType.toLowerCase()) {
+          case 'image':
+          case 'jpg':
+          case 'jpeg':
+          case 'png':
+          case 'gif':
+            iconPath = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />';
+            break;
+          case 'document':
+          case 'doc':
+          case 'docx':
+            iconPath = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />';
+            break;
+          case 'spreadsheet':
+          case 'xls':
+          case 'xlsx':
+            iconPath = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />';
+            break;
+          case 'presentation':
+          case 'ppt':
+          case 'pptx':
+            iconPath = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />';
+            break;
+        }
+      }
+      
+      fileIcon.innerHTML = `<svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">${iconPath}</svg>`;
+    }
+    
+    // Example usage: updateFileInfo({ name: 'example.pdf', size: 2500000, type: 'PDF', lastModified: '2023-04-10T12:00:00Z' });
+  });
+</script> 
+
+
+
+
+
+
+
+
+
+

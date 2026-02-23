@@ -1,0 +1,146 @@
+<div id="breadcrumb-container" class="w-full bg-slate-800/50 py-3 px-4 border-b border-slate-700/30">
+  <div class="max-w-7xl mx-auto">
+    <nav class="flex items-center text-sm" aria-label="Breadcrumb">
+      <ol id="breadcrumb-list" class="flex items-center space-x-2">
+        <li class="flex items-center">
+          <a href="/" class="text-slate-400 hover:text-white transition-colors">
+            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Home
+          </a>
+        </li>
+        <!-- Breadcrumb items will be dynamically inserted here -->
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<script type="module">
+  // Breadcrumb data structure
+  const breadcrumbData = {
+    'home': {
+      title: 'Home',
+      path: '/index.html'
+    },
+    'edit': {
+      title: 'Edit PDF',
+      path: '/home/edit.html'
+    },
+    'fillin': {
+      title: 'Fill PDF Forms',
+      path: '/home/fillin.html'
+    },
+    'convertpdf': {
+      title: 'ConvertPDF',
+      path: '/home/convert.html'
+    },
+    'split': {
+      title: 'Split & Merge',
+      path: '/home/split.html'
+    },
+    'dashboard': {
+      title: 'Dashboard',
+      path: '/dashboard/dashboard.html'
+    },
+    'settings': {
+      title: 'Settings',
+      path: '/dashboard/settings.html'
+    },
+    'account': {
+      title: 'Account',
+      path: '/dashboard/account.html'
+    },
+    'features': {
+      title: 'Features',
+      path: '/dashboard/features.html'
+    },
+    'login': {
+      title: 'Login',
+      path: '/login/login.html'
+    },
+    'register': {
+      title: 'Register',
+      path: '/login/register.html'
+    }
+  };
+
+  // Generate breadcrumbs based on current path
+  function generateBreadcrumbs() {
+    const breadcrumbList = document.getElementById('breadcrumb-list');
+    if (!breadcrumbList) return;
+
+    // Clear existing breadcrumb items (except home)
+    const homeItem = breadcrumbList.querySelector('li:first-child');
+    breadcrumbList.innerHTML = '';
+    if (homeItem) {
+      breadcrumbList.appendChild(homeItem);
+    }
+
+    // Get current path
+    const currentPath = window.location.pathname;
+    
+    // Skip breadcrumbs for home page
+    if (currentPath === '/' || currentPath === '/index.html') {
+      return;
+    }
+
+    // Extract path segments
+    const pathSegments = currentPath.split('/').filter(segment => segment);
+    
+    // Build breadcrumb path
+    let currentPathBuilder = '';
+    
+    pathSegments.forEach((segment, index) => {
+      currentPathBuilder += `/${segment}`;
+      
+      // Find matching breadcrumb data
+      const breadcrumbKey = Object.keys(breadcrumbData).find(key => 
+        breadcrumbData[key].path.includes(segment) || 
+        segment.includes(breadcrumbData[key].path.split('/').pop())
+      );
+      
+      if (breadcrumbKey && breadcrumbData[breadcrumbKey]) {
+        const breadcrumbItem = breadcrumbData[breadcrumbKey];
+        
+        // Create breadcrumb item
+        const li = document.createElement('li');
+        li.className = 'flex items-center';
+        
+        // Add separator
+        if (index > 0) {
+          const separator = document.createElement('span');
+          separator.className = 'text-slate-500 mx-2';
+          separator.innerHTML = '/';
+          breadcrumbList.appendChild(separator);
+        }
+        
+        // Check if this is the last item
+        const isLastItem = index === pathSegments.length - 1;
+        
+        if (isLastItem) {
+          // Current page (not a link)
+          li.innerHTML = `<span class="text-white font-medium">${breadcrumbItem.title}</span>`;
+        } else {
+          // Link to parent page
+          li.innerHTML = `<a href="${breadcrumbItem.path}" class="text-slate-400 hover:text-white transition-colors">${breadcrumbItem.title}</a>`;
+        }
+        
+        breadcrumbList.appendChild(li);
+      }
+    });
+  }
+
+  // Initialize breadcrumbs
+  document.addEventListener('DOMContentLoaded', generateBreadcrumbs);
+</script> 
+
+
+
+
+
+
+
+
+
+

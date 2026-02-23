@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beveiliging - PDFSnap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" href="/assets/favicon.ico" />
+</head>
+<body class="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] min-h-screen transition-colors duration-300 flex flex-col">
+
+  <div id="navbar"></div>
+
+  <main class="dashboard-page flex-grow container mx-auto px-4 md:px-8 py-16">
+
+    <!-- Hero Section -->
+    <section class="text-center mb-20 md:mb-24">
+      <h1 class="text-5xl md:text-6xl font-bold mb-5 text-[var(--color-text-primary)]">Jouw documenten, jouw privacy</h1>
+      <p class="text-lg md:text-xl text-[var(--color-text-secondary)] max-w-3xl mx-auto">
+        Bij PDFSnap nemen we beveiliging en bescherming van jouw gegevens uiterst serieus. Ontdek hoe wij jouw data beschermen.
+      </p>
+    </section>
+
+    <!-- Accordion Section -->
+    <section class="max-w-3xl mx-auto mb-20 md:mb-24">
+      <h2 class="text-3xl md:text-4xl font-semibold text-center mb-10 text-[var(--color-text-primary)]">Beveiligingsmaatregelen</h2>
+      <div class="space-y-3" id="security-accordion">
+        <details class="group border border-[var(--color-border)] rounded-lg overflow-hidden">
+          <summary class="list-none flex justify-between items-center p-4 md:p-5 cursor-pointer font-medium bg-[var(--color-bg-secondary)] hover:bg-[var(--color-bg-tertiary)] transition-colors">
+            <span>Documentbeveiliging</span>
+            <i class="fas fa-chevron-right text-[var(--color-text-secondary)] transition-transform duration-200 group-open:rotate-90 text-sm"></i>
+          </summary>
+          <div class="p-4 md:p-5 bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] text-sm md:text-base border-t border-[var(--color-border)]">
+            <p>Alle documenten worden opgeslagen met end-to-end AES-256 encryptie. Alleen jij hebt toegang tot je bestanden via je beveiligde account.</p>
+          </div>
+        </details>
+        <details class="group border border-[var(--color-border)] rounded-lg overflow-hidden">
+           <summary class="list-none flex justify-between items-center p-4 md:p-5 cursor-pointer font-medium bg-[var(--color-bg-secondary)] hover:bg-[var(--color-bg-tertiary)] transition-colors">
+            <span>Communicatiebeveiliging</span>
+            <i class="fas fa-chevron-right text-[var(--color-text-secondary)] transition-transform duration-200 group-open:rotate-90 text-sm"></i>
+          </summary>
+          <div class="p-4 md:p-5 bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] text-sm md:text-base border-t border-[var(--color-border)]">
+            <p>Alle dataoverdracht tussen jouw apparaat en onze servers is beveiligd met TLS 1.2+ encryptie (HTTPS) om onderschepping te voorkomen.</p>
+          </div>
+        </details>
+        <details class="group border border-[var(--color-border)] rounded-lg overflow-hidden">
+          <summary class="list-none flex justify-between items-center p-4 md:p-5 cursor-pointer font-medium bg-[var(--color-bg-secondary)] hover:bg-[var(--color-bg-tertiary)] transition-colors">
+            <span>Accountbeveiliging</span>
+            <i class="fas fa-chevron-right text-[var(--color-text-secondary)] transition-transform duration-200 group-open:rotate-90 text-sm"></i>
+          </summary>
+          <div class="p-4 md:p-5 bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] text-sm md:text-base border-t border-[var(--color-border)]">
+            <p>We passen strenge wachtwoordvereisten toe en bieden optionele tweefactorauthenticatie (2FA) voor een extra beveiligingslaag.</p>
+          </div>
+        </details>
+        <details class="group border border-[var(--color-border)] rounded-lg overflow-hidden">
+           <summary class="list-none flex justify-between items-center p-4 md:p-5 cursor-pointer font-medium bg-[var(--color-bg-secondary)] hover:bg-[var(--color-bg-tertiary)] transition-colors">
+            <span>Medewerkersbeleid</span>
+            <i class="fas fa-chevron-right text-[var(--color-text-secondary)] transition-transform duration-200 group-open:rotate-90 text-sm"></i>
+          </summary>
+          <div class="p-4 md:p-5 bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] text-sm md:text-base border-t border-[var(--color-border)]">
+            <p>Toegang tot systemen is beperkt tot geautoriseerde medewerkers via strikte protocollen en wordt continu gemonitord via audit logs.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-semibold text-center mb-10 text-[var(--color-text-primary)]">Certificeringen</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <!-- Certification Card Component -->
+        <div class="certification-card bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl p-6 md:p-8 text-center flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-lg">
+          <div class="icon-wrapper w-16 h-16 md:w-18 md:h-18 inline-flex items-center justify-center bg-[var(--color-primary-light)] dark:bg-[var(--color-bg-tertiary)] rounded-full mb-5 md:mb-6">
+            <i class="fas fa-shield-alt text-2xl md:text-3xl text-[var(--color-primary)]"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-semibold mb-2 md:mb-3 text-[var(--color-text-primary)]">GDPR</h3>
+          <p class="text-sm md:text-base text-[var(--color-text-secondary)] leading-relaxed">Wij voldoen volledig aan de Algemene Verordening Gegevensbescherming (AVG) van de EU om uw privacyrechten te waarborgen.</p>
+        </div>
+        <div class="certification-card bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl p-6 md:p-8 text-center flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-lg">
+           <div class="icon-wrapper w-16 h-16 md:w-18 md:h-18 inline-flex items-center justify-center bg-[var(--color-primary-light)] dark:bg-[var(--color-bg-tertiary)] rounded-full mb-5 md:mb-6">
+             <i class="fas fa-certificate text-2xl md:text-3xl text-[var(--color-primary)]"></i>
+           </div>
+          <h3 class="text-xl md:text-2xl font-semibold mb-2 md:mb-3 text-[var(--color-text-primary)]">ISO 27001</h3>
+          <p class="text-sm md:text-base text-[var(--color-text-secondary)] leading-relaxed">Onze informatiebeveiligingsprocessen zijn gecertificeerd volgens de ISO 27001-norm, de internationale standaard voor databeveiliging.</p>
+        </div>
+        <div class="certification-card bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl p-6 md:p-8 text-center flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-lg">
+          <div class="icon-wrapper w-16 h-16 md:w-18 md:h-18 inline-flex items-center justify-center bg-[var(--color-primary-light)] dark:bg-[var(--color-bg-tertiary)] rounded-full mb-5 md:mb-6">
+            <i class="fas fa-id-card text-2xl md:text-3xl text-[var(--color-primary)]"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-semibold mb-2 md:mb-3 text-[var(--color-text-primary)]">eIDAS</h3>
+          <p class="text-sm md:text-base text-[var(--color-text-secondary)] leading-relaxed">Wij voldoen aan de eIDAS-verordening voor veilige elektronische identificatie en transacties binnen de EU.</p>
+        </div>
+      </div>
+    </section>
+
+     <!-- Extra spacing before footer -->
+    <div class="mb-24"></div>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script type="module">
+      import { getCurrentUser, updateNavigation } from '/js/auth.js';
+      // import { maybeStoreRedirectUrl } from '/js/redirect.js'; // Not needed for static page
+      import { initNavigation } from '/js/navigation.js';
+      import { initTheme } from '/js/theme.js';
+      import { initHomeNav } from '/js/homeNavLogic.js';
+      import { init } from '/home/security.js'; // Import page-specific logic from home/ directory
+
+      // Load and initialize navbar
+      async function initializeNavbar() {
+        const navbar = document.getElementById('navbar');
+        if (navbar) {
+          // Load navbar HTML
+          const navHtml = await fetch('/components/homeNav.html').then(r => r.text());
+          navbar.innerHTML = navHtml;
+
+          // Initialize navigation and navbar functionality
+          initNavigation();
+          initTheme();
+          initHomeNav();
+
+          // Check and update auth state
+          const user = getCurrentUser();
+          if (user) {
+            console.log('User found, updating navigation...');
+            updateNavigation();
+          }
+        }
+      }
+
+      async function initializePage() {
+        try {
+          await initializeNavbar();
+          // Load footer
+          fetch('/footer.html')
+            .then(response => response.text())
+            .then(html => {
+              const footer = document.getElementById('footer');
+              if(footer) footer.innerHTML = html;
+            })
+            .catch(error => console.error('Error loading footer:', error));
+          // Initialize page-specific JS (accordion)
+          init();
+        } catch (error) {
+          console.error('Error during page initialization:', error);
+        }
+      }
+
+      initializePage();
+    </script>
+
+</body>
+</html> 

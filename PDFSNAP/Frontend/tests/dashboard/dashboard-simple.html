@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="nl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDFSnap - Dashboard</title>
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100">
+  <div class="flex h-screen">
+    <!-- Simple Sidebar -->
+    <div class="w-64 bg-slate-800 text-white p-4">
+      <h1 class="text-xl font-bold mb-8">PDFSnap</h1>
+      <nav>
+        <a href="#" class="block py-2 px-4 rounded bg-red-500 text-white mb-2">Dashboard</a>
+        <a href="#" class="block py-2 px-4 rounded hover:bg-slate-700 mb-2">Features</a>
+        <a href="#" class="block py-2 px-4 rounded hover:bg-slate-700 mb-2">Account</a>
+        <a href="#" class="block py-2 px-4 rounded hover:bg-slate-700 mb-2">Settings</a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-8">
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold">Welkom terug!</h1>
+        <p class="text-gray-600 dark:text-gray-400">Hier is een overzicht van je PDF activiteiten</p>
+      </div>
+
+      <!-- Upload Section -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-sm mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-lg font-semibold">Mijn Bestanden</h2>
+          <button id="upload-btn" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
+            Upload PDF
+          </button>
+          <input id="file-input" type="file" accept=".pdf" style="display: none;">
+        </div>
+
+        <!-- Demo Notice -->
+        <div class="mb-4 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+          <p class="text-sm text-blue-700 dark:text-blue-300">
+            <strong>Demo:</strong> Upload een PDF bestand om de preview functionaliteit te testen.
+          </p>
+          <button onclick="clearAndReload()" class="mt-2 text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700">
+            🔧 Reset & Test
+          </button>
+        </div>
+
+        <!-- File Grid -->
+        <div id="file-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <!-- Files will be loaded here -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- PDF Preview Modal -->
+  <div id="pdf-preview-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg w-full max-w-6xl h-full max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700">
+        <h3 id="pdf-title" class="text-xl font-semibold">PDF Preview</h3>
+        <button id="close-preview-btn" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- PDF Controls -->
+      <div class="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700">
+        <div class="flex items-center gap-2">
+          <button id="prev-page-btn" class="px-3 py-2 bg-gray-200 rounded-lg disabled:opacity-50">Previous</button>
+          <span id="page-info" class="px-3">Page 1 of 1</span>
+          <button id="next-page-btn" class="px-3 py-2 bg-gray-200 rounded-lg disabled:opacity-50">Next</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="zoom-out-btn" class="p-2 bg-gray-200 rounded-lg disabled:opacity-50">-</button>
+          <span id="zoom-level" class="px-2">100%</span>
+          <button id="zoom-in-btn" class="p-2 bg-gray-200 rounded-lg disabled:opacity-50">+</button>
+        </div>
+      </div>
+
+      <!-- PDF Content -->
+      <div class="flex-1 overflow-auto p-4 bg-gray-50 dark:bg-gray-800">
+        <div id="pdf-loading" class="flex flex-col items-center justify-center h-full hidden">
+          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-red-500 mb-4"></div>
+          <p>Loading PDF...</p>
+        </div>
+        <div id="pdf-error" class="flex flex-col items-center justify-center h-full hidden">
+          <p class="text-red-500 mb-4">Failed to load PDF</p>
+          <button id="retry-pdf-btn" class="bg-red-500 text-white px-4 py-2 rounded-lg">Try Again</button>
+        </div>
+        <div class="flex justify-center">
+          <canvas id="pdf-canvas" class="max-w-full h-auto shadow-lg"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load PDF.js -->
+  <script src="/node_modules/pdfjs-dist/build/pdf.min.js"></script>
+
+  <!-- Simple Dashboard Script -->
+  <script>
+    console.log('=== SIMPLE DASHBOARD STARTING ===');
+    
+    // Configure PDF.js
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = '/node_modules/pdfjs-dist/build/pdf.worker.min.js';
+    }
+
+    // Storage key
+    const STORAGE_KEY = 'pdfsnap_simple_files';
+
+    // PDF Preview Class
+    class SimplePDFPreview {
+      constructor() {
+        this.pdfDoc = null;
+        this.currentPage = 1;
+        this.scale = 1.0;
+        this.setupElements();
+      }
+
+      setupElements() {
+        this.modal = document.getElementById('pdf-preview-modal');
+        this.canvas = document.getElementById('pdf-canvas');
+        this.titleEl = document.getElementById('pdf-title');
+        this.pageInfoEl = document.getElementById('page-info');
+        this.zoomLevelEl = document.getElementById('zoom-level');
+        this.loadingEl = document.getElementById('pdf-loading');
+        this.errorEl = document.getElementById('pdf-error');
+
+        // Event listeners
+        document.getElementById('close-preview-btn').onclick = () => this.close();
+        document.getElementById('prev-page-btn').onclick = () => this.prevPage();
+        document.getElementById('next-page-btn').onclick = () => this.nextPage();
+        document.getElementById('zoom-in-btn').onclick = () => this.zoomIn();
+        document.getElementById('zoom-out-btn').onclick = () => this.zoomOut();
+        document.getElementById('retry-pdf-btn').onclick = () => this.retry();
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+          if (!this.modal.classList.contains('hidden')) {
+            if (e.key === 'Escape') this.close();
+            if (e.key === 'ArrowLeft') this.prevPage();
+            if (e.key === 'ArrowRight') this.nextPage();
+            if (e.key === '+' || e.key === '=') this.zoomIn();
+            if (e.key === '-') this.zoomOut();
+          }
+        });
+      }
+
+      async open(url, title) {
+        console.log('Opening PDF preview:', title);
+        this.modal.classList.remove('hidden');
+        this.titleEl.textContent = title;
+        this.showLoading();
+        this.hideError();
+
+        try {
+          const loadingTask = pdfjsLib.getDocument(url);
+          this.pdfDoc = await loadingTask.promise;
+          this.currentPage = 1;
+          this.scale = 1.0;
+          await this.renderPage();
+          this.hideLoading();
+          this.updateUI();
+        } catch (error) {
+          console.error('PDF loading error:', error);
+          this.hideLoading();
+          this.showError();
+        }
+      }
+
+      async renderPage() {
+        if (!this.pdfDoc || !this.canvas) return;
+
+        const page = await this.pdfDoc.getPage(this.currentPage);
+        const viewport = page.getViewport({ scale: this.scale });
+        const context = this.canvas.getContext('2d');
+
+        this.canvas.height = viewport.height;
+        this.canvas.width = viewport.width;
+
+        await page.render({
+          canvasContext: context,
+          viewport: viewport
+        }).promise;
+      }
+
+      prevPage() {
+        if (this.currentPage > 1) {
+          this.currentPage--;
+          this.renderPage();
+          this.updateUI();
+        }
+      }
+
+      nextPage() {
+        if (this.pdfDoc && this.currentPage < this.pdfDoc.numPages) {
+          this.currentPage++;
+          this.renderPage();
+          this.updateUI();
+        }
+      }
+
+      zoomIn() {
+        if (this.scale < 3.0) {
+          this.scale += 0.25;
+          this.renderPage();
+          this.updateUI();
+        }
+      }
+
+      zoomOut() {
+        if (this.scale > 0.5) {
+          this.scale -= 0.25;
+          this.renderPage();
+          this.updateUI();
+        }
+      }
+
+      updateUI() {
+        if (this.pdfDoc) {
+          this.pageInfoEl.textContent = `Page ${this.currentPage} of ${this.pdfDoc.numPages}`;
+          document.getElementById('prev-page-btn').disabled = this.currentPage <= 1;
+          document.getElementById('next-page-btn').disabled = this.currentPage >= this.pdfDoc.numPages;
+        }
+        this.zoomLevelEl.textContent = `${Math.round(this.scale * 100)}%`;
+        document.getElementById('zoom-out-btn').disabled = this.scale <= 0.5;
+        document.getElementById('zoom-in-btn').disabled = this.scale >= 3.0;
+      }
+
+      showLoading() {
+        this.loadingEl.classList.remove('hidden');
+      }
+
+      hideLoading() {
+        this.loadingEl.classList.add('hidden');
+      }
+
+      showError() {
+        this.errorEl.classList.remove('hidden');
+      }
+
+      hideError() {
+        this.errorEl.classList.add('hidden');
+      }
+
+      close() {
+        this.modal.classList.add('hidden');
+        this.pdfDoc = null;
+      }
+
+      retry() {
+        // Implement retry logic if needed
+      }
+    }
+
+    // Initialize PDF preview
+    const pdfPreview = new SimplePDFPreview();
+    window.openPDFPreview = (url, title) => pdfPreview.open(url, title);
+
+    // Simple file management
+    function getFiles() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+      } catch (e) {
+        console.error('Error parsing files:', e);
+        localStorage.removeItem(STORAGE_KEY);
+        return [];
+      }
+    }
+
+    function saveFiles(files) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(files));
+        return true;
+      } catch (e) {
+        console.error('Error saving files:', e);
+        return false;
+      }
+    }
+
+    function addFile(fileData) {
+      const files = getFiles();
+      files.unshift(fileData);
+      return saveFiles(files);
+    }
+
+    function removeFile(fileId) {
+      const files = getFiles();
+      const filtered = files.filter(f => f.id !== fileId);
+      return saveFiles(filtered);
+    }
+
+    // Render files
+    function renderFiles() {
+      console.log('Rendering files...');
+      const container = document.getElementById('file-grid');
+      if (!container) return;
+
+      let files = getFiles();
+      
+      // Add demo file if no files exist
+      if (files.length === 0) {
+        files = [{
+          id: 'demo-1',
+          name: 'Sample Document.pdf',
+          mimeType: 'application/pdf',
+          size: 1024 * 500,
+          lastModified: new Date().toISOString(),
+          url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
+        }];
+      }
+
+      container.innerHTML = '';
+
+      files.forEach(file => {
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-700 p-4 rounded-lg shadow hover:shadow-lg transition-shadow cursor-pointer';
+        
+        card.innerHTML = `
+          <div class="h-32 bg-gray-100 dark:bg-gray-600 rounded-lg mb-3 flex items-center justify-center">
+            <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-sm truncate mb-1">${file.name}</h3>
+          <p class="text-xs text-gray-500">${(file.size / (1024 * 1024)).toFixed(2)} MB</p>
+          <div class="mt-2 flex gap-2">
+            <button onclick="previewFile('${file.id}')" class="text-xs bg-green-500 text-white px-2 py-1 rounded hover:bg-green-600">
+              👁️ Preview
+            </button>
+            <button onclick="deleteFile('${file.id}')" class="text-xs bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600">
+              🗑️ Delete
+            </button>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      console.log('Files rendered:', files.length);
+    }
+
+    // File operations
+    function previewFile(fileId) {
+      const files = getFiles();
+      const file = files.find(f => f.id === fileId);
+      if (file && file.url) {
+        openPDFPreview(file.url, file.name);
+      }
+    }
+
+    function deleteFile(fileId) {
+      if (confirm('Weet je zeker dat je dit bestand wilt verwijderen?')) {
+        removeFile(fileId);
+        renderFiles();
+      }
+    }
+
+    // Upload functionality
+    function setupUpload() {
+      const uploadBtn = document.getElementById('upload-btn');
+      const fileInput = document.getElementById('file-input');
+
+      uploadBtn.onclick = () => fileInput.click();
+
+      fileInput.onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        console.log('File selected:', file.name);
+
+        if (file.type !== 'application/pdf') {
+          alert('Alleen PDF bestanden zijn toegestaan');
+          return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+          alert('Bestand is te groot (max 10MB)');
+          return;
+        }
+
+        uploadBtn.textContent = 'Uploaden...';
+        uploadBtn.disabled = true;
+
+        try {
+          // Convert to data URL
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const fileData = {
+              id: 'file-' + Date.now(),
+              name: file.name,
+              size: file.size,
+              lastModified: new Date().toISOString(),
+              mimeType: file.type,
+              url: e.target.result
+            };
+
+            if (addFile(fileData)) {
+              console.log('File added successfully');
+              renderFiles();
+              alert('✅ ' + file.name + ' succesvol geüpload!');
+            } else {
+              alert('❌ Fout bij opslaan van bestand');
+            }
+
+            uploadBtn.textContent = 'Upload PDF';
+            uploadBtn.disabled = false;
+            fileInput.value = '';
+          };
+
+          reader.onerror = () => {
+            alert('❌ Fout bij lezen van bestand');
+            uploadBtn.textContent = 'Upload PDF';
+            uploadBtn.disabled = false;
+            fileInput.value = '';
+          };
+
+          reader.readAsDataURL(file);
+
+        } catch (error) {
+          console.error('Upload error:', error);
+          alert('❌ Upload mislukt: ' + error.message);
+          uploadBtn.textContent = 'Upload PDF';
+          uploadBtn.disabled = false;
+          fileInput.value = '';
+        }
+      };
+    }
+
+    // Global functions
+    window.previewFile = previewFile;
+    window.deleteFile = deleteFile;
+    window.clearAndReload = function() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    };
+
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('DOM ready, initializing simple dashboard...');
+      setupUpload();
+      renderFiles();
+    });
+  </script>
+</body>
+</html>

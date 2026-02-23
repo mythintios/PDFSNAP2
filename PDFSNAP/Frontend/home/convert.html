@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convert PDF - PDFSnap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/footer.css">
+  <link rel="icon" href="/assets/favicon.ico" />
+  
+  <!-- PDF.js Library (CDN) - Version 4.0.379 -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.mjs" type="module"></script>
+  <script type="module">
+    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.mjs";
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.worker.mjs";
+    window.pdfjsLib = pdfjsLib;
+    console.log('[PDFJS][convert] ready', pdfjsLib.version);
+  </script>
+</head>
+<body class="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] min-h-screen transition-colors duration-300 flex flex-col">
+  <!-- Navbar -->
+  <div id="navbar"></div>
+
+  <!-- Container -->
+  <div class="dashboard-page">
+    <main class="flex-grow max-w-6xl mx-auto px-6 py-12 pb-32 min-h-[800px]">
+      <div class="min-h-[700px]">
+        <!-- Header -->
+        <header class="mb-8">
+          <h1 class="text-3xl font-bold text-[var(--color-text-primary)]">Convert PDF</h1>
+          <p class="text-[var(--color-text-secondary)]">Upload een PDF en zet deze direct om naar het gewenste formaat.</p>
+          <nav class="mt-2 text-sm text-[var(--color-text-tertiary)]">
+            <span class="text-[var(--color-primary)] font-medium">Upload</span> → Preview → Converted
+          </nav>
+        </header>
+
+    <!-- From / To selectors -->
+    <section class="mb-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+      <!-- From -->
+      <div>
+        <label for="fromFormat" class="block text-sm font-medium mb-1 text-[var(--color-text-secondary)]">From</label>
+        <select id="fromFormat" class="w-full rounded-lg bg-[var(--color-bg-secondary)] border border-[var(--color-border)] px-3 py-3 text-base text-[var(--color-text-primary)]">
+          <option>PDF</option>
+          <option>Word</option>
+          <option>PowerPoint</option>
+          <option>Excel</option>
+          <option>PNG</option>
+        </select>
+      </div>
+
+      <!-- Switch icon -->
+      <div class="flex items-center justify-center">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-lg text-[var(--color-text-secondary)]">⇄</span>
+      </div>
+
+      <!-- To -->
+      <div>
+        <label for="toFormat" class="block text-sm font-medium mb-1 text-[var(--color-text-secondary)]">To</label>
+        <select id="toFormat" class="w-full rounded-lg bg-[var(--color-bg-secondary)] border border-[var(--color-border)] px-3 py-3 text-base text-[var(--color-text-primary)]">
+          <option>Word</option>
+          <option>PowerPoint</option>
+          <option>Excel</option>
+          <option>PNG</option>
+          <option>PDF</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Convert button (disabled default) -->
+    <div class="mb-10">
+      <button id="convertBtn" class="w-full md:w-auto px-6 py-3 rounded-lg font-medium shadow-md bg-[var(--color-bg-tertiary)] text-[var(--color-text-tertiary)] cursor-not-allowed" disabled>
+        Convert PDF
+      </button>
+    </div>
+
+    <!-- Preview section -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Upload Preview -->
+      <div id="upload-preview-container" class="flex flex-col items-center justify-center text-center min-h-[400px] border-2 border-dashed border-[var(--color-border)] rounded-xl p-8 bg-[var(--color-bg-secondary)] transition-all hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-bg-tertiary)] backdrop-blur-sm group">
+        <div class="p-6 rounded-full bg-[var(--color-bg-tertiary)] group-hover:bg-[var(--color-primary-bg)] mb-6 transition-colors">
+          <svg class="w-12 h-12 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+        </div>
+        <p class="text-xl font-semibold text-[var(--color-text-secondary)] mb-6">📄 Upload je PDF om te beginnen</p>
+        <label for="pdf-upload" class="cursor-pointer px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg shadow-lg shadow-[var(--color-primary)]/20 hover:bg-[var(--color-primary-dark)] hover:shadow-[var(--color-primary)]/30 transition-all duration-300 hover:-translate-y-0.5">
+          Upload PDF
+        </label>
+        <p class="text-sm text-[var(--color-text-tertiary)] mt-4">of sleep een bestand hierheen</p>
+        <input id="pdf-upload" type="file" accept="application/pdf" class="hidden" />
+      </div>
+
+      <!-- Conversion Arrow -->
+      <div class="flex items-center justify-center min-h-[400px]">
+        <div class="flex flex-col items-center text-center">
+          <div class="p-4 rounded-full bg-[var(--color-bg-secondary)] border border-[var(--color-border)] mb-2">
+            <svg class="w-8 h-8 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </div>
+          <p class="text-sm text-[var(--color-text-tertiary)]">Conversie</p>
+        </div>
+      </div>
+
+      <!-- Converted Preview -->
+      <div class="bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl p-8 flex flex-col items-center justify-center min-h-[400px]">
+        <div class="text-center text-[var(--color-text-tertiary)]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          <p class="text-lg">Wachten op conversie…</p>
+        </div>
+      </div>
+    </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <script type="module">
+    import { getCurrentUser, updateNavigation } from '/js/auth.js';
+    import { maybeStoreRedirectUrl } from '/js/redirect.js';
+    import { initNavigation } from '/js/navigation.js';
+    import { initTheme } from '/js/theme.js';
+    import { initHomeNav } from '/js/homeNavLogic.js';
+    import { init } from '/home/fillin.js';
+    
+    async function initializeNavbar() {
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        const navHtml = await fetch('/components/homeNav.html').then(r => r.text());
+        navbar.innerHTML = navHtml;
+        initNavigation();
+        initTheme();
+        initHomeNav();
+        const user = getCurrentUser();
+        if (user) {
+          updateNavigation();
+        }
+      }
+    }
+    
+    async function initialize() {
+      try {
+        await initializeNavbar();
+        maybeStoreRedirectUrl();
+        const footerHtml = await fetch('/footer.html').then(r => r.text());
+        document.getElementById('footer').innerHTML = footerHtml;
+        
+        // Initialize convert page functionality
+        initConvertPage();
+        
+        // Hier komt de magic fix:
+        document.addEventListener("DOMContentLoaded", () => {
+          if (typeof init === "function") {
+            init();
+          }
+        });
+    
+      } catch (error) {
+        console.error('Initialization error', error);
+      }
+    }
+
+    function initConvertPage() {
+      const convertBtn = document.getElementById('convertBtn');
+      const uploadBtn = document.getElementById('uploadBtn');
+      const pdfUpload = document.getElementById('pdf-upload');
+      const fromSelect = document.getElementById('fromFormat');
+      const toSelect = document.getElementById('toFormat');
+      const uploadPreviewContainer = document.getElementById('upload-preview-container');
+
+      let currentFile = null;
+
+      // Enable convert button after upload
+      function enableConvertButton() {
+        convertBtn.classList.remove('bg-[var(--color-bg-tertiary)]', 'text-[var(--color-text-tertiary)]', 'cursor-not-allowed');
+        convertBtn.classList.add('bg-[var(--color-primary)]', 'hover:bg-[var(--color-primary-dark)]', 'text-white');
+        convertBtn.disabled = false;
+      }
+
+      // Wait for PDF.js to be available (same as secure page)
+      async function waitForPdfJs(maxMs = 3000) {
+        const start = performance.now();
+        return new Promise((resolve, reject) => {
+          if (window.pdfjsLib) return resolve(window.pdfjsLib);
+          const iv = setInterval(() => {
+            if (window.pdfjsLib) {
+              clearInterval(iv);
+              return resolve(window.pdfjsLib);
+            }
+            if (performance.now() - start > maxMs) {
+              clearInterval(iv);
+              return reject(new Error('pdfjsLib not loaded within timeout'));
+            }
+          }, 30);
+        });
+      }
+
+      // Generate PDF preview using exact same approach as secure page
+      async function generatePDFPreview(file) {
+        console.log('Generating PDF preview for:', file.name);
+        
+        try {
+          // Wait for PDF.js to be available
+          await waitForPdfJs();
+        } catch (e) {
+          console.error('[PDFJS][convert] not ready:', e);
+          showPreviewFallback(file);
+          return;
+        }
+
+        try {
+          if (!file) {
+            throw new Error('PDF file is missing');
+          }
+
+          let pdfUrl = URL.createObjectURL(file);
+          
+          // EXACT same approach as secure page generatePdfThumbnail
+          const loadingTask = pdfjsLib.getDocument(pdfUrl);
+          const pdf = await loadingTask.promise;
+          const page = await pdf.getPage(1); // Get the first page
+
+          // Calculate optimal scale based on desired display size and pixel density
+          const devicePixelRatio = window.devicePixelRatio || 1;
+          const desiredWidth = 320; // Max 320px width as per task requirements
+          
+          // Get PDF's natural dimensions at scale 1
+          const naturalViewport = page.getViewport({ scale: 1.0 });
+          const naturalAspectRatio = naturalViewport.width / naturalViewport.height;
+          
+          // Calculate scale to achieve desired width with high pixel density
+          const baseScale = desiredWidth / naturalViewport.width;
+          const scale = baseScale * devicePixelRatio * 2; // Extra 2x for sharpness
+          
+          const viewport = page.getViewport({ scale: scale });
+
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d');
+          
+          // Set canvas to high resolution
+          canvas.height = viewport.height;
+          canvas.width = viewport.width;
+
+          const renderContext = {
+            canvasContext: context,
+            viewport: viewport // Use the high-resolution viewport for rendering
+          };
+
+          await page.render(renderContext).promise;
+
+          // Convert to data URL
+          const dataUrl = canvas.toDataURL('image/png');
+          
+          // Show preview with same structure as secure page
+          showPDFPreview(file, dataUrl, naturalAspectRatio);
+          
+          console.log('PDF preview generated successfully for:', file.name);
+          
+          // Clean up
+          URL.revokeObjectURL(pdfUrl);
+          
+        } catch (error) {
+          console.error('Error generating PDF preview:', error);
+          showPreviewFallback(file);
+        }
+      }
+
+      // Show PDF preview with same preview card structure as secure page
+      function showPDFPreview(file, dataUrl, aspectRatio) {
+        uploadPreviewContainer.innerHTML = `
+          <div class="relative w-full flex flex-col items-center">
+            <div class="pdf-thumbnail-container flex-shrink-0 w-full bg-[var(--color-bg-tertiary)] rounded-lg overflow-hidden shadow-sm border border-[var(--color-border)] relative mb-3" style="max-width: 320px; aspect-ratio: ${aspectRatio};">
+              <!-- Close button (X) - consistent with Secure page -->
+              <button class="pdf-remove-btn absolute top-2 right-2 z-10 p-2 bg-white/90 dark:bg-slate-800/90 text-[var(--color-text-tertiary)] hover:text-[var(--color-error)] rounded-full hover:bg-white dark:hover:bg-slate-800 shadow-lg backdrop-blur-sm transition-all duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+              <img class="pdf-thumbnail w-full h-auto object-contain transition-transform duration-300 hover:scale-105" src="${dataUrl}" alt="PDF Preview" />
+            </div>
+            <div class="pdf-file-info text-center">
+              <h3 class="pdf-file-name text-sm font-semibold text-[var(--color-text-primary)] truncate mb-1" title="${file.name}">${file.name}</h3>
+              <p class="pdf-file-size text-xs text-[var(--color-text-secondary)]">${formatFileSize(file.size)}</p>
+            </div>
+          </div>
+        `;
+        
+        // Keep dashed border and upload styling (as requested)
+        uploadPreviewContainer.classList.remove('hover:border-[var(--color-primary)]/50', 'hover:bg-[var(--color-bg-tertiary)]', 'group');
+        
+        // Add event listener for close button
+        const removeBtn = uploadPreviewContainer.querySelector('.pdf-remove-btn');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            resetToUploadState();
+          });
+        }
+      }
+
+      // Show fallback preview when PDF rendering fails
+      function showPreviewFallback(file) {
+        uploadPreviewContainer.innerHTML = `
+          <div class="relative w-full flex flex-col items-center">
+            <div class="pdf-thumbnail-container flex-shrink-0 w-full bg-[var(--color-bg-tertiary)] rounded-lg overflow-hidden shadow-sm border border-[var(--color-border)] relative mb-3" style="max-width: 320px; min-height: 300px;">
+              <!-- Close button (X) - consistent with Secure page -->
+              <button class="pdf-remove-btn absolute top-2 right-2 z-10 p-2 bg-white/90 dark:bg-slate-800/90 text-[var(--color-text-tertiary)] hover:text-[var(--color-error)] rounded-full hover:bg-white dark:hover:bg-slate-800 shadow-lg backdrop-blur-sm transition-all duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+              <div class="pdf-fallback-container absolute inset-0 flex items-center justify-center">
+                <div class="text-center">
+                  <svg class="w-16 h-16 text-[var(--color-text-tertiary)] mb-3 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <p class="text-sm font-medium text-[var(--color-text-primary)] mb-1">${file.name}</p>
+                  <p class="text-xs text-[var(--color-text-secondary)] mb-2">${formatFileSize(file.size)}</p>
+                  <p class="text-xs text-[var(--color-text-tertiary)]">Preview niet beschikbaar</p>
+                </div>
+              </div>
+            </div>
+            <div class="pdf-file-info text-center">
+              <h3 class="pdf-file-name text-sm font-semibold text-[var(--color-text-primary)] truncate mb-1" title="${file.name}">${file.name}</h3>
+              <p class="pdf-file-size text-xs text-[var(--color-text-secondary)]">${formatFileSize(file.size)}</p>
+            </div>
+          </div>
+        `;
+        
+        // Keep dashed border and upload styling (as requested)
+        uploadPreviewContainer.classList.remove('hover:border-[var(--color-primary)]/50', 'hover:bg-[var(--color-bg-tertiary)]', 'group');
+        
+        // Add event listener for close button
+        const removeBtn = uploadPreviewContainer.querySelector('.pdf-remove-btn');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            resetToUploadState();
+          });
+        }
+      }
+
+      // Format file size (same as secure page)
+      function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+      }
+
+      // Reset to upload state when X button is clicked
+      function resetToUploadState() {
+        currentFile = null;
+        
+        // Reset file input
+        pdfUpload.value = '';
+        
+        // Disable convert button
+        convertBtn.classList.remove('bg-[var(--color-primary)]', 'hover:bg-[var(--color-primary-dark)]', 'text-white');
+        convertBtn.classList.add('bg-[var(--color-bg-tertiary)]', 'text-[var(--color-text-tertiary)]', 'cursor-not-allowed');
+        convertBtn.disabled = true;
+        
+        // Reset upload container to original state
+        uploadPreviewContainer.innerHTML = `
+          <div class="p-6 rounded-full bg-[var(--color-bg-tertiary)] group-hover:bg-[var(--color-primary-bg)] mb-6 transition-colors">
+            <svg class="w-12 h-12 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+          <p class="text-xl font-semibold text-[var(--color-text-secondary)] mb-6">📄 Upload je PDF om te beginnen</p>
+          <label for="pdf-upload" class="cursor-pointer px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg shadow-lg shadow-[var(--color-primary)]/20 hover:bg-[var(--color-primary-dark)] hover:shadow-[var(--color-primary)]/30 transition-all duration-300 hover:-translate-y-0.5">
+            Upload PDF
+          </label>
+          <p class="text-sm text-[var(--color-text-tertiary)] mt-4">of sleep een bestand hierheen</p>
+        `;
+        
+        // Restore original styling
+        uploadPreviewContainer.classList.add('border-dashed', 'hover:border-[var(--color-primary)]/50', 'hover:bg-[var(--color-bg-tertiary)]', 'group');
+        uploadPreviewContainer.classList.remove('border-solid');
+      }
+
+      // Handle file upload
+      pdfUpload.addEventListener('change', async (e) => {
+        if (e.target.files && e.target.files[0]) {
+          const file = e.target.files[0];
+          
+          // Validate PDF file type
+          if (file.type !== 'application/pdf') {
+            alert('Please select a PDF file.');
+            return;
+          }
+          
+          currentFile = file;
+          enableConvertButton();
+          
+          // Generate PDF preview
+          await generatePDFPreview(file);
+        }
+      });
+
+      // Handle click on upload area (not just button) - using event delegation
+      uploadPreviewContainer.addEventListener('click', (e) => {
+        // Only trigger file upload if clicking on the upload area (not on preview content)
+        if (uploadPreviewContainer.classList.contains('group') && !e.target.closest('.pdf-remove-btn')) {
+          pdfUpload.click();
+        }
+      });
+
+      // Prevent same from/to or invalid combos
+      function validateSelection() {
+        if (fromSelect.value === toSelect.value) {
+          if (fromSelect.value === 'PDF') {
+            toSelect.value = 'Word';
+          } else {
+            toSelect.value = 'PDF';
+          }
+        }
+        if (fromSelect.value === 'PDF' && toSelect.value === 'PDF') {
+          toSelect.value = 'Word';
+        }
+        if (toSelect.value === 'PDF' && fromSelect.value === 'PDF') {
+          fromSelect.value = 'Word';
+        }
+      }
+
+      fromSelect.addEventListener('change', validateSelection);
+      toSelect.addEventListener('change', validateSelection);
+    }
+    
+    initialize();
+  </script>
+</body>
+</html>

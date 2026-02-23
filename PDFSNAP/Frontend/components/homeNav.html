@@ -1,0 +1,581 @@
+<div class="w-full flex justify-center py-5 sticky top-0 z-50">
+  <nav
+    class="nav flex items-center gap-5 px-5 py-2.5 backdrop-blur-sm rounded-xl border border-[var(--color-border)]/30 shadow-lg max-w-screen-2xl w-full mx-4">
+    <!-- Logo -->
+    <div class="flex items-center gap-4">
+      <div class="bg-[#B22222] p-2.5 rounded-lg shadow-lg hover:scale-105 transition-transform">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <a href="/index.html"
+        class="text-white text-xl font-extrabold tracking-wide hover:text-[#B22222] transition-colors">PDFSnap</a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-button"
+      class="md:hidden p-2 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)]/50 hover:text-[var(--color-text-primary)] transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+    <!-- Main Navigation -->
+    <div id="desktop-nav" class="hidden md:flex flex-1 items-center justify-center gap-5 text-base font-medium">
+      <!-- Fill & Edit Dropdown -->
+      <div class="relative">
+        <button
+          class="dropdown-trigger flex items-center gap-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors relative py-2 px-3"
+          aria-expanded="false" aria-haspopup="true">
+          <span class="flex items-center gap-2 whitespace-nowrap">
+            <div class="w-7 h-7 bg-[var(--color-primary-bg)] rounded-md flex items-center justify-center">
+              <svg class="w-5 h-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            </div>
+            PDF Tools
+            <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
+        <div
+          class="dropdown-menu transition-all duration-200 ease-out hidden opacity-0 scale-95 absolute top-full left-0 mt-2 bg-[var(--color-bg-primary)] rounded-xl p-4 shadow-lg border border-[var(--color-border)] min-w-max z-50 origin-top-right">
+          <div class="grid grid-cols-1 gap-6">
+            <div>
+              <h3 class="text-sm font-medium text-[var(--color-text-tertiary)] mb-3">PDF Operations</h3>
+              <div class="flex flex-col gap-2">
+                <a href="/home/edit.html"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon PDF Edit.png" alt="Edit PDF" class="w-16 h-16">
+                  <span>Edit PDF</span>
+                </a>
+                <a href="/home/fillin.html"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon Fill PDF.png" alt="Fill Forms" class="w-16 h-16">
+                  <span>Fill Forms</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Convert Dropdown -->
+      <div class="relative">
+        <button
+          class="dropdown-trigger flex items-center gap-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors relative py-2 px-3"
+          aria-expanded="false" aria-haspopup="true">
+          <span class="flex items-center gap-2 whitespace-nowrap">
+            <div class="w-7 h-7 bg-[var(--color-primary-bg)] rounded-md flex items-center justify-center">
+              <svg class="w-5 h-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+              </svg>
+            </div>
+            ConvertPDF
+            <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
+        <div
+          class="dropdown-menu transition-all duration-200 ease-out hidden opacity-0 scale-95 absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-[var(--color-bg-primary)] rounded-xl p-4 shadow-lg border border-[var(--color-border)] min-w-[480px] z-50 origin-top-right">
+          <div class="grid grid-cols-2 gap-6">
+            <!-- Convert to PDF Column -->
+            <div>
+              <h3 class="text-sm font-medium text-[var(--color-text-tertiary)] mb-3">Convert to PDF</h3>
+              <div class="space-y-2">
+                <a href="/home/convert.html#word-to-pdf"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon Word to PDF.png" alt="Word to PDF" class="w-16 h-16">
+                  <span>Word to PDF</span>
+                </a>
+                <a href="/home/convert.html#powerpoint-to-pdf"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/icon Powerpoint to PDF.png" alt="Powerpoint to PDF" class="w-16 h-16">
+                  <span>PowerPoint to PDF</span>
+                </a>
+                <a href="/home/convert.html#excel-to-pdf"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon Excel to PDF.png" alt="Excel to PDF" class="w-16 h-16">
+                  <span>Excel to PDF</span>
+                </a>
+                <a href="/home/convert.html#png-to-pdf"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon PNG to PDF.png" alt="PNG to PDF" class="w-16 h-16">
+                  <span>PNG to PDF</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Convert from PDF Column -->
+            <div>
+              <h3 class="text-sm font-medium text-[var(--color-text-tertiary)] mb-3">Convert from PDF</h3>
+              <div class="space-y-2">
+                <a href="/home/convert.html#pdf-to-word"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon PDF to Word.png" alt="PDF to Word" class="w-16 h-16">
+                  <span>PDF to Word</span>
+                </a>
+                <a href="/home/convert.html#pdf-to-powerpoint"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon PDF to Powerpoint.png" alt="PDF to PowerPoint" class="w-16 h-16">
+                  <span>PDF to PowerPoint</span>
+                </a>
+                <a href="/home/convert.html#pdf-to-excel"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon PDF to Excel.png" alt="PDF to Excel" class="w-16 h-16">
+                  <span>PDF to Excel</span>
+                </a>
+                <a href="/home/convert.html#pdf-to-png"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/icon PDF to PNG.png" alt="PDF to PNG" class="w-16 h-16">
+                  <span>PDF to PNG</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Split & Merge Dropdown -->
+      <div class="relative">
+        <button
+          class="dropdown-trigger flex items-center gap-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors relative py-2 px-3"
+          aria-expanded="false" aria-haspopup="true">
+          <span class="flex items-center gap-2 whitespace-nowrap">
+            <div class="w-7 h-7 bg-[var(--color-primary-bg)] rounded-md flex items-center justify-center">
+              <svg class="w-5 h-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            Split & Merge
+            <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
+        <div
+          class="dropdown-menu transition-all duration-200 ease-out hidden opacity-0 scale-95 absolute top-full left-0 mt-2 bg-[var(--color-bg-primary)] rounded-xl p-4 shadow-lg border border-[var(--color-border)] min-w-max z-50 origin-top-right">
+          <div class="grid grid-cols-1 gap-6">
+            <div>
+              <h3 class="text-sm font-medium text-[var(--color-text-tertiary)] mb-3">PDF Operations</h3>
+              <!-- Main flex container for the two columns -->
+              <div class="flex gap-6">
+                <!-- First column (vertical) -->
+                <div class="flex flex-col gap-2">
+                  <a href="/home/split.html?mode=split"
+                    class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                    <img src="../assets/Icon PDF Split.png" alt="Split PDF" class="w-16 h-16">
+                    <span>Split PDF</span>
+                  </a>
+                  <a href="/home/split.html?mode=merge"
+                    class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                    <img src="../assets/Icon PDF Merge.png" alt="Merge PDFs" class="w-16 h-16">
+                    <span>Merge PDFs</span>
+                  </a>
+                  <a href="/home/split.html?mode=split"
+                    class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                    <img src="../assets/Icon PDF organize.png" alt="Organize PDF" class="w-16 h-16">
+                    <span>Organize PDF</span>
+                  </a>
+                </div>
+                <!-- Second column (horizontal items) -->
+                <div class="flex flex-col gap-2">
+                  <a href="/home/split.html?mode=delete"
+                    class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                    <img src="../assets/Icon delete pages.png" alt="Delete Pages" class="w-16 h-16">
+                    <span>Delete Pages</span>
+                  </a>
+                  <a href="/home/split.html?mode=extract"
+                    class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                    <img src="../assets/Icon Extract pages.png" alt="Extract Pages" class="w-16 h-16">
+                    <span>Extract Pages</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secure PDF Dropdown -->
+      <div class="relative">
+        <button
+          class="dropdown-trigger flex items-center gap-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors relative py-2 px-3"
+          aria-expanded="false" aria-haspopup="true">
+          <span class="flex items-center gap-2 whitespace-nowrap">
+            <div class="w-7 h-7 bg-[var(--color-primary-bg)] rounded-md flex items-center justify-center">
+              <svg class="w-5 h-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                </path>
+              </svg>
+            </div>
+            Secure your PDFs
+            <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
+        <div
+          class="dropdown-menu transition-all duration-200 ease-out hidden opacity-0 scale-95 absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-[var(--color-bg-primary)] rounded-xl p-4 shadow-lg border border-[var(--color-border)] min-w-max z-50 origin-top-right">
+          <div class="grid grid-cols-1 gap-6">
+            <div>
+              <h3 class="text-sm font-medium text-[var(--color-text-tertiary)] mb-3">PDF Security</h3>
+              <div class="flex flex-col gap-2">
+                <a href="/home/secure.html#lock"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon Lock PDF.png" alt="Lock PDF" class="w-16 h-16">
+                  <span>Lock PDF</span>
+                </a>
+                <a href="/home/unlock.html"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon Unlock PDF.png" alt="Unlock PDF" class="w-16 h-16">
+                  <span>Unlock PDF</span>
+                </a>
+                <a href="/home/sign.html"
+                  class="flex items-center gap-3 p-2 rounded-lg text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]">
+                  <img src="../assets/Icon Sign PDF.png" alt="Sign PDF" class="w-16 h-16">
+                  <span>Sign PDF</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right section with theme toggle and auth -->
+    <div class="flex items-center gap-3">
+      <div id="theme-toggle-container">
+        <button
+          class="theme-toggle p-2 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)]/50 hover:text-[var(--color-text-primary)] focus:outline-none">
+          <svg id="theme-sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+            </path>
+          </svg>
+          <svg id="theme-moon-icon" class="hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Auth buttons for logged out state -->
+      <div id="auth-buttons" class="flex items-center gap-3">
+        <a href="/login/login.html"
+          class="text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors px-4 py-2 text-base">Login</a>
+        <a href="/login/register.html"
+          class="bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-5 py-2.5 rounded-lg transition-colors shadow-lg shadow-red-900/20 text-base">Sign
+          in</a>
+      </div>
+
+      <!-- User menu for logged in state -->
+      <div id="dashboard-menu" style="display: none;" class="md:flex items-center gap-3">
+        <!-- My PDFs Link -->
+        <a href="/dashboard/dashboard.html" class="shadow flex items-center gap-2 px-5 py-2.5 rounded-md text-base whitespace-nowrap 
+                 bg-[var(--color-primary)] text-white 
+                 hover:bg-[var(--color-primary-dark)] hover:text-white
+                 border-4 border-transparent hover:border-[var(--color-accent-dark)] dark:hover:border-[var(--color-gray-300)]
+                 transition-colors duration-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          My PDFs
+        </a>
+
+        <!-- User Profile Dropdown -->
+        <div class="relative">
+          <button id="dashboard-trigger"
+            class="dropdown-trigger flex items-center gap-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors px-4 py-2 text-base whitespace-nowrap"
+            aria-expanded="false" aria-haspopup="true" data-dropdown-target="#user-profile-dropdown">
+            <span id="user-email">Dashboard</span>
+            <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="user-profile-dropdown"
+            class="dropdown-menu absolute right-0 mt-2 w-64 bg-[var(--color-bg-primary)] rounded-lg shadow-lg border border-[var(--color-border)] focus:outline-none transform transition-all duration-200 ease-out origin-top-right z-[100] hidden opacity-0 scale-95">
+            <!-- User Info -->
+            <div class="px-4 pt-3 pb-3 border-b border-[var(--color-border)]">
+              <p class="text-xs text-[var(--color-text-tertiary)] mb-1">Signed in as</p>
+              <p class="text-sm font-medium text-[var(--color-text-primary)] truncate" id="dropdown-user-email"></p>
+            </div>
+            <!-- Actions -->
+            <div class="py-2 px-2">
+              <a href="/dashboard/dashboard.html"
+                class="group flex items-center px-3 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)] rounded-md">
+                <svg
+                  class="mr-3 h-5 w-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)]"
+                  fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Dashboard
+              </a>
+              <a href="/dashboard/features.html"
+                class="group flex items-center px-3 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)] rounded-md">
+                <svg
+                  class="mr-3 h-5 w-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)]"
+                  fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+                Features
+              </a>
+              <a href="/dashboard/account.html"
+                class="group flex items-center px-3 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)] rounded-md">
+                <svg
+                  class="mr-3 h-5 w-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)]"
+                  fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                Account
+              </a>
+              <a href="/dashboard/settings.html"
+                class="group flex items-center px-3 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)] rounded-md">
+                <svg
+                  class="mr-3 h-5 w-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)]"
+                  fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Settings
+              </a>
+            </div>
+            <!-- Sign Out -->
+            <div class="pt-2 pb-2 border-t border-[var(--color-border)] mx-2">
+              <button id="logout-button"
+                class="w-full text-left flex items-center px-3 py-2 text-sm text-red-500/90 hover:bg-red-500/10 hover:text-red-400 rounded-md group">
+                <svg class="mr-3 h-5 w-5 text-red-600/80 group-hover:text-red-500" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                Sign out
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile User Profile Dropdown -->
+          <div id="mobile-user-profile-dropdown" class="md:hidden bg-slate-800 rounded-lg shadow-lg mt-2">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+              <p class="text-base font-medium text-slate-200 px-3 py-2" id="mobile-user-email"></p>
+              <a href="/dashboard/dashboard.html"
+                class="flex items-center px-3 py-2 text-base font-medium text-red-400 hover:bg-slate-700 rounded-md group">
+                My PDFs
+                <svg class="ml-2 w-4 h-4 transition-transform transform group-hover:translate-x-1" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="/dashboard/settings.html"
+                class="flex items-center px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-700 hover:text-white rounded-md">
+                <svg class="mr-3 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Settings
+              </a>
+              <a href="/dashboard/account.html"
+                class="flex items-center px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-700 hover:text-white rounded-md">
+                <svg class="mr-3 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                Account
+              </a>
+              <button id="mobile-logout-button"
+                class="w-full text-left flex items-center px-3 py-2 text-base font-medium text-slate-300 hover:bg-slate-700 hover:text-white rounded-md">
+                <svg class="mr-3 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                Sign out
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Mobile Navigation Menu -->
+<div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-slate-900/95 backdrop-blur-sm">
+  <div class="flex flex-col h-full">
+    <div class="flex justify-between items-center p-4 border-b border-slate-700/50">
+      <div class="flex items-center gap-3">
+        <div class="bg-[#B22222] p-3 rounded-xl shadow-lg">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="text-white text-2xl font-extrabold">PDFSnap</span>
+      </div>
+      <button id="close-mobile-menu"
+        class="p-2 rounded-lg text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4">
+      <nav class="space-y-4">
+        <a href="/home/edit.html"
+          class="mobile-nav-link flex items-center gap-3 p-3 rounded-lg text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors"
+          data-page="edit">
+          <div
+            class="w-7 h-7 bg-red-500/10 rounded-md flex items-center justify-center group-hover:bg-[#B22222]/20 transition-colors">
+            <svg class="w-5 h-5 text-[#B22222]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+          </div>
+          <span>PDF Tools</span>
+        </a>
+        <a href="/home/convert.html"
+          class="mobile-nav-link flex items-center gap-3 p-3 rounded-lg text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors"
+          data-page="convertpdf">
+          <div
+            class="w-7 h-7 bg-red-500/10 rounded-md flex items-center justify-center group-hover:bg-[#B22222]/20 transition-colors">
+            <svg class="w-5 h-5 text-[#B22222]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+          </div>
+          <span>ConvertPDF</span>
+        </a>
+        <a href="/home/split.html"
+          class="mobile-nav-link flex items-center gap-3 p-3 rounded-lg text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors"
+          data-page="split">
+          <div
+            class="w-7 h-7 bg-red-500/10 rounded-md flex items-center justify-center group-hover:bg-[#B22222]/20 transition-colors">
+            <svg class="w-5 h-5 text-[#B22222]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span>Split & Merge</span>
+        </a>
+        <a href="/home/secure.html"
+          class="mobile-nav-link flex items-center gap-3 p-3 rounded-lg text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors"
+          data-page="secure">
+          <div
+            class="w-7 h-7 bg-red-500/10 rounded-md flex items-center justify-center group-hover:bg-[#B22222]/20 transition-colors">
+            <img src="../assets/Icon Lock PDF.png" alt="Secure PDF" class="w-5 h-5">
+          </div>
+          <span>Secure your PDFs</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-slate-700/50">
+      <!-- Auth buttons for logged out state -->
+      <div id="mobile-auth-buttons" class="flex flex-col gap-3">
+        <a href="/login/login.html"
+          class="w-full text-center bg-slate-700 hover:bg-slate-600 text-white px-5 py-3 rounded-lg transition-colors">Login</a>
+        <a href="/login/register.html"
+          class="w-full text-center bg-[#B22222] hover:bg-[#8B0000] text-white px-5 py-3 rounded-lg transition-colors">Sign
+          in</a>
+      </div>
+
+      <!-- User menu for logged in state -->
+      <div id="mobile-account-button" class="hidden flex flex-col gap-3">
+        <a href="/dashboard/dashboard.html"
+          class="flex items-center justify-between p-3 rounded-lg bg-[#B22222] hover:bg-[#8B0000] text-white hover:text-slate-200">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            My PDFs
+          </span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-slate-700/50">
+          <span id="mobile-user-email" class="text-white"></span>
+          <button id="mobile-account-menu-button"
+            class="dropdown-trigger p-2 rounded-lg text-slate-300 hover:bg-slate-600 hover:text-white transition-colors">
+            <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Include the mobile user profile dropdown component -->
+        <div id="mobile-user-profile-container"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* We'll keep only necessary styles, removing dropdown specific styles */
+  .relative {
+    position: relative !important;
+  }
+
+  /* Make sure the dashboard menu is properly displayed */
+  #dashboard-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Style for individual items within the dropdown */
+  .dropdown-item {
+    display: block;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: #cbd5e1;
+    border-radius: 0.375rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .dropdown-item:hover {
+    background-color: #334155;
+    color: #ffffff;
+  }
+
+  /* Rotate arrow icon when dropdown is open */
+  .dropdown-trigger[aria-expanded="true"] .transform,
+  .dropdown-trigger .transform.rotate-180 {
+    transform: rotate(180deg);
+  }
+
+  /* Ensure smooth transition for rotation */
+  .transform {
+    transition: transform 0.2s ease-in-out;
+  }
+</style>
+
+<script type="module">
+  import { getCurrentUser } from '../js/auth.js';
+  import { initHomeNav } from '../js/homeNavLogic.js';
+
+  // Only use the universal dropdown system
+  document.addEventListener('DOMContentLoaded', () => {
+    initHomeNav();
+  });
+</script>

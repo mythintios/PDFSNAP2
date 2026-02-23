@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDFSnap - Features</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+  <style>
+    .premium-upgrade-btn {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .premium-upgrade-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+    }
+    
+    .premium-upgrade-btn:active {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+    }
+
+    /* Premium Card Hover Effects */
+    .premium-card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+    
+    .premium-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(239, 68, 68, 0.2), 0 10px 20px rgba(168, 85, 247, 0.1);
+    }
+
+    /* Glitter effect for premium card */
+    .premium-card-hover::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.8s ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .premium-card-hover:hover::after {
+      left: 100%;
+    }
+
+    /* Ensure content stays above glitter */
+    .premium-card-hover > * {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="flex h-screen">
+    <div id="navbar"></div>
+    <div class="dashboard-page flex-1 overflow-y-auto p-8">
+      <main>
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+          <div>
+            <h1 class="text-2xl font-bold">PDF Features</h1>
+            <p class="text-[var(--color-text-secondary)] mt-1">Ontdek alle mogelijkheden van PDFSnap</p>
+          </div>
+          <a href="/index.html" class="h-10 w-10 flex items-center justify-center rounded-lg hover:bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)] hover:text-[var(--color-primary-dark)] transition">
+            <span class="text-xl">✖️</span>
+          </a>
+        </div>
+
+        <!-- Feature Categories -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Edit your PDF's -->
+          <div class="dashboard-card bg-[var(--color-bg-secondary)] rounded-lg p-6 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="p-3 bg-blue-500/10 dark:bg-blue-500/20 rounded-lg border border-blue-500/20 dark:border-blue-500/30">
+                <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-semibold dashboard-text-primary">Edit your PDF's</h2>
+            </div>
+            <div class="space-y-3">
+              <a href="/home/fillin.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-tertiary)] group">
+                <span class="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">Fill in your PDF</span>
+                <svg class="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="/home/edit.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-tertiary)] group">
+                <span class="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">Edit your PDF</span>
+                <svg class="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Split & Merge -->
+          <div class="dashboard-card bg-[var(--color-bg-secondary)] rounded-lg p-6 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="p-3 bg-green-500/10 dark:bg-green-500/20 rounded-lg border border-green-500/20 dark:border-green-500/30">
+                <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-semibold dashboard-text-primary">Split & Merge</h2>
+            </div>
+            <div class="space-y-3">
+              <a href="/home/convert.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-tertiary)] group">
+                <span class="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">PDF's Merge</span>
+                <svg class="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="/home/split.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-tertiary)] group">
+                <span class="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">PDF Splitsen</span>
+                <svg class="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- PDF Converteren -->
+          <div class="dashboard-card bg-[var(--color-bg-secondary)] rounded-lg p-6 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="p-3 bg-purple-500/10 dark:bg-purple-500/20 rounded-lg border border-purple-500/20 dark:border-purple-500/30">
+                <svg class="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-semibold dashboard-text-primary">PDF Converteren</h2>
+            </div>
+            <div class="space-y-3">
+              <a href="/home/convert.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-tertiary)] group">
+                <span class="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">PDF naar ...</span>
+                <svg class="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="/home/convert.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-tertiary)] group">
+                <span class="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">... naar PDF</span>
+                <svg class="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Secure your pdf -->
+          <div class="dashboard-card bg-[var(--color-bg-secondary)] rounded-lg p-6 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="p-3 bg-red-500/10 dark:bg-red-500/20 rounded-lg border border-red-500/20 dark:border-red-500/30">
+                <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-semibold dashboard-text-primary">Secure your pdf</h2>
+            </div>
+            <div class="space-y-3">
+              <a href="/home/secure.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-tertiary)] group">
+                <span class="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">Wachtwoord Toevoegen</span>
+                <svg class="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="/home/sign.html" class="flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-tertiary)] group">
+                <span class="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">Sign your pdf</span>
+                <svg class="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- OCR & Scanning -->
+          <div class="dashboard-card bg-[var(--color-bg-secondary)] rounded-lg p-6 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="p-3 bg-orange-500/10 dark:bg-orange-500/20 rounded-lg border border-orange-500/20 dark:border-orange-500/30">
+                <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-semibold dashboard-text-primary">OCR & Scanning</h2>
+            </div>
+            <div class="space-y-3">
+              <button class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-tertiary)] group" onclick="alert('Binnenkort beschikbaar!')">
+                <span class="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">Tekst Herkenning (OCR)</span>
+                <svg class="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+              <button class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-[var(--color-bg-tertiary)] group" onclick="alert('Binnenkort beschikbaar!')">
+                <span class="text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]">Scan naar PDF</span>
+                <svg class="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Premium Features -->
+          <div class="premium-box premium-card-hover relative overflow-hidden p-6 group cursor-pointer">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="p-3 bg-black/10 rounded-lg">
+                <svg class="w-6 h-6 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-semibold text-[var(--color-premium-text)]">Premium Features</h2>
+            </div>
+            <div class="space-y-3">
+              <div class="p-3 rounded-lg bg-black/10">
+                <div class="flex items-center justify-between">
+                  <span class="text-[var(--color-premium-text)]">Bulk PDF Verwerking</span>
+                  <span class="text-xs font-medium px-2 py-1 bg-[var(--color-primary)]/20 text-[var(--color-primary-dark)] rounded-full">Premium</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-lg bg-black/10">
+                <div class="flex items-center justify-between">
+                  <span class="text-[var(--color-premium-text)]">AI-Powered OCR</span>
+                  <span class="text-xs font-medium px-2 py-1 bg-[var(--color-primary)]/20 text-[var(--color-primary-dark)] rounded-full">Premium</span>
+                </div>
+              </div>
+              <button class="premium-upgrade-btn w-full mt-4 premium-button py-3 px-4 relative overflow-hidden group">
+                <span class="relative z-10">Upgrade naar Premium</span>
+                <!-- Glitter effect -->
+                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initTheme } from '/js/theme.js';
+    import { initDashboardNav } from '/js/dashboardNavLogic.js';
+    // Optional: If features.js init needs to run *after* navbar/theme
+    // import { init as initFeatures } from '/dashboard/features.js'; 
+
+    // Initialize theme first
+    initTheme();
+
+    // Load and initialize navbar
+    async function initializeNavbar() {
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        try {
+          const navHtml = await fetch('/components/dashboardNav.html').then(r => r.text());
+          navbar.innerHTML = navHtml;
+          initDashboardNav(); // Initialize nav logic *after* HTML is injected
+        } catch (error) {
+           console.error('Error loading or initializing navbar:', error);
+        }
+      }
+    }
+
+    initializeNavbar();
+
+    // Optional: Call features-specific logic if needed
+    // initFeatures(); 
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

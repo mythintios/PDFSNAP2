@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDFSnap - Account aanmaken</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Link to your design system CSS -->
+  <link href="/assets/css/design-system.css" rel="stylesheet">
+  <style>
+    /* Apply design system variables */
+    body {
+      font-family: var(--font-family-sans);
+    }
+    .bg-primary { background-color: var(--color-primary); }
+    .text-primary { color: var(--color-primary); }
+    .text-primary-dark { color: var(--color-primary-dark); }
+    .border-primary { border-color: var(--color-primary); }
+    .bg-primary-button { background-color: var(--color-primary); }
+    .bg-primary-button:hover { background-color: var(--color-primary-dark); }
+    
+    /* Dark theme specific overrides for the form side */
+    .bg-form-col { background-color: var(--color-slate-900); }
+    .text-form-primary { color: var(--color-slate-200); }
+    .text-form-secondary { color: var(--color-slate-400); }
+    .border-form-divider { border-color: var(--color-slate-700); }
+    .bg-form-input { background-color: var(--color-slate-800); }
+    .border-form-input { border-color: var(--color-slate-700); }
+    .placeholder-form-input { color: var(--color-slate-500); }
+    .text-error { color: var(--color-error); } /* Use error color from design system */
+    .bg-error { background-color: rgba(245, 101, 101, 0.1); } /* Light error bg */
+
+    /* Custom styles for tabs */
+    .tab-active {
+        border-bottom: 2px solid var(--color-primary);
+        color: var(--color-primary);
+        font-weight: var(--font-weight-medium);
+    }
+    .tab-inactive {
+        color: var(--color-slate-400); /* Adjusted for dark bg */
+        border-bottom: 2px solid transparent;
+    }
+    .tab-inactive:hover {
+        color: var(--color-slate-300);
+        border-bottom: 2px solid var(--color-slate-700);
+    }
+  </style>
+</head>
+<body> 
+  <div class="flex flex-col md:flex-row min-h-screen">
+    <!-- Left Branding Column (Identical to login page) -->
+    <div class="w-full md:w-1/3 bg-primary text-white p-8 md:p-12 flex flex-col justify-center">
+      <a class="text-white font-bold text-3xl mb-8" href="/">PDFSnap</a> 
+      <h1 class="text-3xl font-bold mb-4">AI Note-taking Tool for Smart Learning</h1>
+      <p class="text-lg opacity-90">
+        PDFSnap offers useful features for smart learning - to reduce half of your learning time. Use it to increase learning efficiency for free!
+      </p>
+    </div>
+
+    <!-- Right Form Column (Dark Blue) -->
+    <div class="w-full md:w-2/3 flex flex-col justify-center items-center p-8 md:p-12 bg-form-col text-form-primary">
+      <div class="max-w-md w-full">
+
+        <!-- Login/Register Tabs -->
+        <div class="flex mb-6 border-b border-form-divider">
+            <a href="/login/login.html" class="py-2 px-4 tab-inactive">Login</a>
+            <a href="/login/register.html" class="py-2 px-4 tab-active">Register</a>
+        </div>
+
+        <div class="hidden text-sm text-red-400 bg-red-900/30 p-3 rounded mb-4" id="error-box"></div>
+
+        <form id="register-form" class="space-y-4">
+          <input id="reg-email" type="email" placeholder="Email" class="w-full p-3 rounded border border-form-input bg-form-input text-form-primary placeholder-form-input focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" required />
+          <input id="reg-pass" type="password" placeholder="Password" class="w-full p-3 rounded border border-form-input bg-form-input text-form-primary placeholder-form-input focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" required />
+          <input id="reg-confirm" type="password" placeholder="Confirm Password" class="w-full p-3 rounded border border-form-input bg-form-input text-form-primary placeholder-form-input focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" required />
+                    
+          <button type="submit" id="submit-btn" class="w-full py-3 bg-primary-button hover:bg-primary-dark rounded text-white font-medium transition duration-150 ease-in-out">Sign Up</button>
+        </form>
+
+        <!-- OR Divider -->
+        <div class="relative my-6">
+          <div class="absolute inset-0 flex items-center" aria-hidden="true">
+            <div class="w-full border-t border-form-divider"></div>
+          </div>
+          <div class="relative flex justify-center">
+            <span class="bg-form-col px-2 text-sm text-form-secondary">OR</span>
+          </div>
+        </div>
+
+        <!-- Google Register Button -->
+        <button type="button" id="google-register-btn" class="bg-white text-slate-700 border border-slate-300 w-full py-3 rounded flex justify-center items-center gap-3 hover:bg-slate-50 transition duration-150 ease-in-out">
+          <img class="w-5 h-5" src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google logo"/> 
+          <span class="font-medium">Sign up with Google</span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { registerUser, loginWithGoogle, getCurrentUser } from '../js/auth.js';
+
+    // Check if already logged in
+    const user = getCurrentUser();
+    if (user) {
+       // window.location.href = '/dashboard/dashboard.html';
+    }
+
+    const registerForm = document.getElementById('register-form');
+    const errorBox = document.getElementById('error-box');
+    const googleBtn = document.getElementById('google-register-btn');
+    const submitBtn = document.getElementById('submit-btn');
+
+    // Handle Email/Password Registration
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Creating Account...';
+
+      const email = document.getElementById("reg-email").value.trim();
+      const pass = document.getElementById("reg-pass").value.trim();
+      const confirm = document.getElementById("reg-confirm").value.trim();
+
+      // Validation
+      if (pass !== confirm) {
+        errorBox.textContent = 'Passwords do not match.';
+        errorBox.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign Up';
+        return;
+      }
+
+      if (pass.length < 6) {
+        errorBox.textContent = 'Password must be at least 6 characters.';
+        errorBox.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign Up';
+        return;
+      }
+
+      try {
+        await registerUser(email, pass);
+        // Redirect handled by auth.js
+      } catch (error) {
+        errorBox.textContent = error.message;
+        errorBox.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign Up';
+      }
+    });
+
+    // Handle Google Registration (Same as Login)
+    googleBtn.addEventListener('click', async () => {
+      errorBox.classList.add('hidden');
+      try {
+        await loginWithGoogle();
+        // Redirect handled by auth.js
+      } catch (error) {
+        errorBox.textContent = error.message;
+        errorBox.classList.remove('hidden');
+      }
+    });
+  </script>    
+</body>
+</html>

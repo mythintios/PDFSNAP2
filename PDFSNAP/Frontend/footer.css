@@ -1,0 +1,80 @@
+.footer {
+    background-color: #0f172a; /* slate-900 */
+    color: #ffffff;
+    padding: 60px 120px 40px;
+    font-family: 'Inter', sans-serif;
+    border-top: 1px solid #334155; /* slate-700 - visible but not too stark */
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-section h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.footer-section p {
+    color: #94a3b8; /* slate-400 */
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.quick-links {
+    list-style: none;
+    padding: 0;
+}
+
+.quick-links li {
+    margin-bottom: 12px;
+}
+
+.quick-links a {
+    color: #94a3b8; /* slate-400 */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.quick-links a:hover {
+    color: #B22222; /* PDFSnap's red */
+    transform: translateX(4px);
+}
+
+.contact-info {
+    color: #94a3b8; /* slate-400 */
+}
+
+.contact-info a {
+    color: #94a3b8; /* slate-400 */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+    color: #B22222; /* PDFSnap's red */
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid #1e293b; /* slate-800 */
+    color: #64748b; /* slate-500 */
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .footer {
+        padding: 40px 20px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+} 

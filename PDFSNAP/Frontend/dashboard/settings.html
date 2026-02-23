@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDFSnap - Instellingen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+</head>
+
+<body class="min-h-screen">
+  <div class="flex h-screen">
+    <div id="navbar"></div>
+    <main class="dashboard-page flex-1 overflow-y-auto p-8">
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h1 class="text-2xl font-bold">Instellingen</h1>
+          <p class="dashboard-text-secondary mt-1">Beheer je voorkeuren en account instellingen</p>
+        </div>
+        <a href="/index.html"
+          class="h-10 w-10 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 hover:text-red-400 transition-colors">
+          <span class="text-xl">✖️</span>
+        </a>
+      </div>
+
+      <div class="w-full space-y-6">
+        <!-- Section: Account Info -->
+        <div
+          class="bg-[var(--color-bg-secondary)] rounded-lg overflow-hidden shadow-lg border border-[var(--color-border)]">
+          <div onclick="toggleSection('account-info')"
+            class="cursor-pointer w-full px-6 py-4 flex justify-between items-center hover:bg-[var(--color-bg-tertiary)] transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <h2 class="text-lg font-medium">Account Informatie</h2>
+            </div>
+            <span id="arrow-account-info"
+              class="text-sm text-[var(--color-text-tertiary)] transition-transform duration-300"
+              style="transform: rotate(180deg);">▼</span>
+          </div>
+          <div id="account-info"
+            class="border-t border-[var(--color-border)] transition-all duration-300 ease-in-out overflow-hidden"
+            style="max-height: 200px;">
+            <div class="px-6 py-4 space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-[var(--color-text-tertiary)] mb-1">Email</label>
+                  <p id="account-email" class="text-lg">...</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-[var(--color-text-tertiary)] mb-1">Gebruiker
+                    sinds</label>
+                  <p id="account-created" class="text-lg">januari 2024</p>
+                </div>
+              </div>
+              <div class="pt-2">
+                <button id="change-password-btn"
+                  class="bg-[var(--color-bg-tertiary)] hover:bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] px-4 py-2 rounded transition-colors">
+                  Wachtwoord wijzigen
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Subscription -->
+        <div
+          class="bg-[var(--color-bg-secondary)] rounded-lg overflow-hidden shadow-lg border border-[var(--color-border)]">
+          <div onclick="toggleSection('subscription')"
+            class="cursor-pointer w-full px-6 py-4 flex justify-between items-center hover:bg-[var(--color-bg-tertiary)] transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+              </svg>
+              <h2 class="text-lg font-medium">Abonnement</h2>
+            </div>
+            <span id="arrow-subscription"
+              class="text-sm text-[var(--color-text-tertiary)] transition-transform duration-300"
+              style="transform: rotate(180deg);">▼</span>
+          </div>
+          <div id="subscription"
+            class="border-t border-[var(--color-border)] transition-all duration-300 ease-in-out overflow-hidden"
+            style="max-height: 800px;">
+            <div class="px-6 py-4 space-y-4">
+              <div class="bg-[var(--color-bg-tertiary)] p-4 rounded-lg">
+                <h3 class="text-lg font-medium mb-2">Huidig abonnement</h3>
+                <p id="subscription-status" class="text-[var(--color-text-secondary)]">Je hebt nog geen abonnement.</p>
+                <div class="mt-4">
+                  <button
+                    class="bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-6 py-2 rounded-lg transition-colors shadow-lg shadow-[var(--color-primary)]/20">
+                    Upgrade naar Premium
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <div class="bg-[var(--color-bg-tertiary)] p-4 rounded-lg border border-[var(--color-border)]">
+                  <h3 class="text-lg font-medium mb-2">Gratis</h3>
+                  <p class="text-[var(--color-text-secondary)] mb-4">Basis functionaliteiten</p>
+                  <ul class="space-y-2 text-sm text-[var(--color-text-secondary)] mb-4">
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[var(--color-success)]" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>5 PDF's per maand</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[var(--color-success)]" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>Basis conversie</span>
+                    </li>
+                  </ul>
+                  <button
+                    class="w-full bg-[var(--color-bg-tertiary)] hover:bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] px-4 py-2 rounded transition-colors">
+                    Huidig plan
+                  </button>
+                </div>
+                <div class="bg-[var(--color-bg-tertiary)] p-4 rounded-lg border-2 border-[var(--color-primary)]">
+                  <div
+                    class="bg-[var(--color-primary)] text-white text-xs font-bold px-2 py-1 rounded-full inline-block mb-2">
+                    POPULAIR</div>
+                  <h3 class="text-lg font-medium mb-2">Premium</h3>
+                  <p class="text-[var(--color-text-secondary)] mb-4">Alle functionaliteiten</p>
+                  <ul class="space-y-2 text-sm text-[var(--color-text-secondary)] mb-4">
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[var(--color-success)]" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>Onbeperkt aantal PDF's</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[var(--color-success)]" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>Geavanceerde conversie</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[var(--color-success)]" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>Prioriteit support</span>
+                    </li>
+                  </ul>
+                  <button
+                    class="w-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white px-4 py-2 rounded transition-colors">
+                    €9,99/maand
+                  </button>
+                </div>
+                <div class="bg-[var(--color-bg-tertiary)] p-4 rounded-lg border border-[var(--color-border)]">
+                  <h3 class="text-lg font-medium mb-2">Zakelijk</h3>
+                  <p class="text-[var(--color-text-secondary)] mb-4">Voor teams en bedrijven</p>
+                  <ul class="space-y-2 text-sm text-[var(--color-text-secondary)] mb-4">
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[var(--color-success)]" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>Onbeperkt aantal PDF's</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[var(--color-success)]" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>Team beheer</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[var(--color-success)]" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>API toegang</span>
+                    </li>
+                  </ul>
+                  <button
+                    class="w-full bg-[var(--color-bg-tertiary)] hover:bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] px-4 py-2 rounded transition-colors">
+                    Contact opnemen
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Preferences -->
+        <div
+          class="bg-[var(--color-bg-secondary)] rounded-lg overflow-hidden shadow-lg border border-[var(--color-border)]">
+          <div onclick="toggleSection('preferences')"
+            class="cursor-pointer w-full px-6 py-4 flex justify-between items-center hover:bg-[var(--color-bg-tertiary)] transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <h2 class="text-lg font-medium">Voorkeuren</h2>
+            </div>
+            <span id="arrow-preferences"
+              class="text-sm text-[var(--color-text-tertiary)] transition-transform duration-300"
+              style="transform: rotate(180deg);">▼</span>
+          </div>
+          <div id="preferences"
+            class="border-t border-[var(--color-border)] transition-all duration-300 ease-in-out overflow-hidden"
+            style="max-height: 300px;">
+            <div class="px-6 py-4 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-medium">Donkere modus</h3>
+                  <p class="text-sm text-[var(--color-text-tertiary)]">Schakel tussen lichte en donkere weergave</p>
+                </div>
+                <div id="settings-theme-toggle-placeholder"></div>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-medium">Taal</h3>
+                  <p class="text-sm text-[var(--color-text-tertiary)]">Kies je voorkeurstaal</p>
+                </div>
+                <select
+                  class="bg-[var(--color-bg-tertiary)] text-[var(--color-text-primary)] px-3 py-2 rounded border border-[var(--color-border)]">
+                  <option value="nl">Nederlands</option>
+                  <option value="en">English</option>
+                  <option value="de">Deutsch</option>
+                  <option value="fr">Français</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-medium">Notificaties</h3>
+                  <p class="text-sm text-[var(--color-text-tertiary)]">Ontvang updates over nieuwe functies</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" class="sr-only peer" checked>
+                  <div class="w-11 h-6 bg-[var(--color-bg-tertiary)] peer-focus:outline-none rounded-full peer 
+                              peer-checked:after:translate-x-full peer-checked:after:border-white 
+                              after:content-[''] after:absolute after:top-[2px] after:left-[2px] 
+                              after:bg-white after:border-[var(--color-border)] after:border after:rounded-full 
+                              after:h-5 after:w-5 after:transition-all 
+                              peer-checked:bg-[var(--color-primary)]"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Security -->
+        <div
+          class="bg-[var(--color-bg-secondary)] rounded-lg overflow-hidden shadow-lg border border-[var(--color-border)]">
+          <div onclick="toggleSection('security')"
+            class="cursor-pointer w-full px-6 py-4 flex justify-between items-center hover:bg-[var(--color-bg-tertiary)] transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <h2 class="text-lg font-medium">Beveiliging</h2>
+            </div>
+            <span id="arrow-security"
+              class="text-sm text-[var(--color-text-tertiary)] transition-transform duration-300"
+              style="transform: rotate(180deg);">▼</span>
+          </div>
+          <div id="security"
+            class="border-t border-[var(--color-border)] transition-all duration-300 ease-in-out overflow-hidden"
+            style="max-height: 200px;">
+            <div class="px-6 py-4 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-medium">Twee-factor authenticatie</h3>
+                  <p class="text-sm text-[var(--color-text-tertiary)]">Extra beveiliging voor je account</p>
+                </div>
+                <button
+                  class="bg-[var(--color-bg-tertiary)] hover:bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] px-4 py-2 rounded transition-colors">
+                  Inschakelen
+                </button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-medium">Sessie beheer</h3>
+                  <p class="text-sm text-[var(--color-text-tertiary)]">Beheer je actieve sessies</p>
+                </div>
+                <button
+                  class="bg-[var(--color-bg-tertiary)] hover:bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] px-4 py-2 rounded transition-colors">
+                  Bekijk sessies
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Danger Zone -->
+        <div class="bg-[var(--color-bg-secondary)] rounded-lg overflow-hidden shadow-lg border border-red-500/30">
+          <div onclick="toggleSection('danger-zone')"
+            class="cursor-pointer w-full px-6 py-4 flex justify-between items-center hover:bg-[var(--color-bg-tertiary)] transition-colors">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-[var(--color-error)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <h2 class="text-lg font-medium text-[var(--color-error)]">Gevarenzone</h2>
+            </div>
+            <span id="arrow-danger-zone"
+              class="text-sm text-[var(--color-text-tertiary)] transition-transform duration-300">▼</span>
+          </div>
+          <div id="danger-zone"
+            class="border-t border-red-500/30 transition-all duration-300 ease-in-out overflow-hidden"
+            style="max-height: 0;">
+            <div class="px-6 py-4 space-y-4">
+              <div class="bg-red-500/10 p-4 rounded-lg border border-red-500/30">
+                <h3 class="font-medium text-red-500 mb-2">Account verwijderen</h3>
+                <p class="text-sm text-[var(--color-text-secondary)] mb-4">Deze actie kan niet ongedaan worden gemaakt.
+                  Alle gegevens worden permanent verwijderd.</p>
+                <button class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded transition-colors">
+                  Account verwijderen
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initTheme } from '/js/theme.js';
+    import { initDashboardNav } from '/js/dashboardNavLogic.js';
+
+    // Initialize theme first to prevent flash
+    initTheme();
+
+    // Load and initialize navbar
+    async function initializeNavbar() {
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        const navHtml = await fetch('/components/dashboardNav.html').then(r => r.text());
+        navbar.innerHTML = navHtml;
+        initDashboardNav();
+      }
+    }
+
+    initializeNavbar().catch(error => {
+      console.error('Error initializing navbar:', error);
+    });
+
+    // Section toggle functionality with smooth animations
+    function toggleSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      const arrow = document.getElementById(`arrow-${sectionId}`);
+
+      if (!section || !arrow) return;
+
+      const isOpen = section.style.maxHeight && section.style.maxHeight !== '0px';
+
+      if (isOpen) {
+        // Close section
+        section.style.maxHeight = '0px';
+        arrow.style.transform = 'rotate(0deg)';
+      } else {
+        // Open section - calculate proper height based on content
+        const actualHeight = section.scrollHeight;
+        section.style.maxHeight = actualHeight + 'px';
+        arrow.style.transform = 'rotate(180deg)';
+
+        // Set appropriate max-height after animation based on section
+        setTimeout(() => {
+          if (section.style.maxHeight !== '0px') {
+            let maxHeight = '300px'; // default
+            if (sectionId === 'subscription') maxHeight = '800px';
+            else if (sectionId === 'account-info') maxHeight = '200px';
+            else if (sectionId === 'security') maxHeight = '200px';
+            else if (sectionId === 'preferences') maxHeight = '300px';
+            else if (sectionId === 'danger-zone') maxHeight = '200px';
+
+            section.style.maxHeight = maxHeight;
+          }
+        }, 300);
+      }
+    }
+
+    // Make toggleSection globally available
+    window.toggleSection = toggleSection;
+  </script>
+</body>
+
+</html>
