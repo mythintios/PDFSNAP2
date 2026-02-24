@@ -24,6 +24,8 @@ let fileState = {
   renderedPages: []
 };
 
+
+
 export async function init() {
   if (document.readyState === 'loading') {
     await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve));
@@ -36,8 +38,8 @@ export async function init() {
   showPreUploadState();
 
   setupFileUpload();
-  setupActionButtons();
   setupRemoveFile();
+  setupSidebarInteractions();
 
   const user = getCurrentUser();
   console.log('Split page initialized' + (user ? ` for: ${user.email}` : ' (no account)'));
@@ -78,11 +80,12 @@ async function previewUpload(file) {
       return;
     }
 
-    // Process PDF file using the enhanced canvas rendering system
+    // Process PDF file using thumbnail-sized rendering for the grid
     const processingResult = await processPDFFile(file, {
-      scale: 1.2,
-      maxCanvasWidth: 800,
-      containerSelector: '#pdf-canvas-container'
+      scale: 0.4,
+      maxCanvasWidth: 200,
+      containerSelector: '#pdf-canvas-container',
+      rangeDisplay: true
     });
 
     if (processingResult.success) {
@@ -155,6 +158,9 @@ function showPostUploadState(fileName, file = null, pdfDocument = null) {
   const uploadZone = document.getElementById('uploadZone');
   const previewContainer = document.getElementById('pdf-preview-container');
   const filenameDisplay = document.getElementById('filename-display');
+  const pageCountBadge = document.getElementById('page-count-badge');
+  const rangeToInput = document.getElementById('range-to-1');
+  const splitNowBtn = document.getElementById('splitNowBtn');
 
   // Hide upload zone, show preview
   if (uploadZone) {
@@ -175,6 +181,26 @@ function showPostUploadState(fileName, file = null, pdfDocument = null) {
   fileState.currentFile = file;
   fileState.pdfDocument = pdfDocument;
   fileState.totalPages = pdfDocument ? pdfDocument.numPages : 0;
+
+  // Populate page count badge
+  if (pageCountBadge) {
+    pageCountBadge.textContent = `${fileState.totalPages} page${fileState.totalPages !== 1 ? 's' : ''}`;
+  }
+
+  // Set range-to to total pages
+  if (rangeToInput) {
+    rangeToInput.value = fileState.totalPages;
+    rangeToInput.max = fileState.totalPages;
+  }
+  const rangeFromInput = document.getElementById('range-from-1');
+  if (rangeFromInput) {
+    rangeFromInput.max = fileState.totalPages;
+  }
+
+  // Enable the split button
+  if (splitNowBtn) {
+    splitNowBtn.disabled = false;
+  }
 
   console.log('Transitioned to post-upload state:', fileName);
 }
@@ -224,6 +250,60 @@ function splitNow() {
 function downloadSplitResult() {
   console.log('Download split result');
   // Placeholder for download operation
+}
+
+// Setup sidebar interactions (tabs, toggle, add range, etc.)
+function setupSidebarInteractions() {
+  // Tab switching
+  const sidebarTabs = document.querySelectorAll('.sidebar-tab');
+  sidebarTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      sidebarTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      console.log('Sidebar tab:', tab.dataset.sidebarTab);
+    });
+  });
+
+  // Custom / Fixed mode toggle
+  const modeButtons = document.querySelectorAll('.range-mode-btn');
+  modeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modeButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      console.log('Range mode:', btn.dataset.mode);
+    });
+  });
+
+  // Add Range button
+  let rangeCount = 1;
+  const addRangeBtn = document.getElementById('add-range-btn');
+  if (addRangeBtn) {
+    addRangeBtn.addEventListener('click', () => {
+      rangeCount++;
+      const section = document.getElementById('range-input-section');
+      if (!section) return;
+
+      const rangeRow = document.createElement('div');
+      rangeRow.className = 'range-row';
+      rangeRow.setAttribute('data-range', rangeCount);
+      rangeRow.innerHTML = `
+        <div class="range-row-header">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:16px;height:16px">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+          </svg>
+          Range ${rangeCount}
+        </div>
+        <div class="range-inputs">
+          <label>from page</label>
+          <input type="number" min="1" max="${fileState.totalPages}" value="1">
+          <label>to</label>
+          <input type="number" min="1" max="${fileState.totalPages}" value="${fileState.totalPages}">
+        </div>
+      `;
+      section.appendChild(rangeRow);
+      console.log('Added range', rangeCount);
+    });
+  }
 }
 
 // Handle file upload through drag & drop or file input
@@ -285,52 +365,6 @@ function setupRemoveFile() {
   }
 }
 
-// Handle action button toggles
-function setupActionButtons() {
-  const actionButtons = document.querySelectorAll('.toggle-option');
-  let currentMode = 'split'; // Default mode
-
-  const activeClasses = ['bg-[var(--color-primary)]', 'hover:bg-[var(--color-primary-dark)]'];
-  const inactiveClasses = ['bg-[var(--color-bg-secondary)]', 'hover:bg-[var(--color-bg-tertiary)]'];
-
-  actionButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      const option = button.getAttribute('data-option');
-
-      // Deactivate all mode buttons
-      actionButtons.forEach(btn => {
-        activeClasses.forEach(c => btn.classList.remove(c));
-        inactiveClasses.forEach(c => btn.classList.add(c));
-      });
-
-      // Activate clicked button
-      inactiveClasses.forEach(c => button.classList.remove(c));
-      activeClasses.forEach(c => button.classList.add(c));
-
-      currentMode = option;
-      console.log('Mode changed to:', currentMode);
-
-      // Update action button text based on mode
-      const actionBtn = document.getElementById('splitNowBtn');
-      if (actionBtn) {
-        switch (currentMode) {
-          case 'split':
-            actionBtn.textContent = 'Split Now';
-            break;
-          case 'extract':
-            actionBtn.textContent = 'Extract Pages';
-            break;
-          case 'delete':
-            actionBtn.textContent = 'Delete Pages';
-            break;
-          case 'merge':
-            actionBtn.textContent = 'Merge PDFs';
-            break;
-        }
-      }
-    });
-  });
-}
 
 // Note: PDF rendering is now handled by the pdfLoader module
 

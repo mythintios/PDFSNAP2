@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/assets/css/components.css">
   <script src="/js/themeToggle.js" defer></script>
   <link rel="stylesheet" href="/footer.css">
+  <link rel="stylesheet" href="/assets/css/split-page.css">
   <!-- PDF.js library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
 </head>
@@ -23,38 +24,13 @@
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-4 mb-8">
-        <button data-option="split"
-          class="toggle-option flex items-center gap-2 px-4 py-2 bg-[var(--color-primary)] rounded-lg hover:bg-[var(--color-primary-dark)] transition-colors">
+        <div class="flex items-center gap-2 px-4 py-2 bg-[var(--color-primary)] rounded-lg text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2" />
           </svg>
-          Split
-        </button>
-        <button data-option="extract"
-          class="toggle-option flex items-center gap-2 px-4 py-2 bg-[var(--color-bg-secondary)] rounded-lg hover:bg-[var(--color-bg-tertiary)] transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          Extract Pages
-        </button>
-        <button data-option="delete"
-          class="toggle-option flex items-center gap-2 px-4 py-2 bg-[var(--color-bg-secondary)] rounded-lg hover:bg-[var(--color-bg-tertiary)] transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-          </svg>
-          Delete Pages
-        </button>
-        <button data-option="merge"
-          class="toggle-option flex items-center gap-2 px-4 py-2 bg-[var(--color-bg-secondary)] rounded-lg hover:bg-[var(--color-bg-tertiary)] transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-          </svg>
-          Merge PDFs
-        </button>
+          Split PDF
+        </div>
         <label class="ml-auto flex items-center cursor-pointer gap-3 select-none group">
           <span
             class="text-sm font-medium text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-colors">Auto-save
@@ -85,36 +61,129 @@
 
       <!-- PDF Preview Container (shown after file is loaded) -->
       <div id="pdf-preview-container" class="hidden mb-6">
+
         <!-- Filename bar -->
-        <div id="filename-bar"
-          class="bg-[var(--color-bg-tertiary)] px-5 py-3 flex justify-between items-center rounded-t-xl border border-[var(--color-border)]">
-          <span id="filename-display" class="text-sm font-medium text-[var(--color-text-primary)]"></span>
-          <button id="remove-file-btn"
-            class="flex items-center gap-1 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors px-3 py-1 rounded-lg hover:bg-[var(--color-bg-secondary)]">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div id="filename-bar" class="filename-bar">
+          <svg class="file-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span id="filename-display" class="file-name"></span>
+          <span id="page-count-badge" class="page-count-badge"></span>
+          <button id="remove-file-btn" class="remove-btn">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
             Verwijder
           </button>
         </div>
-        <!-- Page thumbnails grid -->
-        <div id="pdf-canvas-container"
-          class="bg-[var(--color-bg-secondary)] rounded-b-xl border border-t-0 border-[var(--color-border)] p-6 overflow-y-auto"
-          style="max-height: 600px;">
-          <!-- Canvas elements will be dynamically inserted here -->
-        </div>
-      </div>
 
-      <!-- Action Buttons (Split Now / Download) -->
-      <div class="flex gap-4">
-        <button id="splitNowBtn" disabled
-          class="flex-1 px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--color-primary-dark)] transition-colors">
-          Split Now
-        </button>
-        <button id="downloadBtn" disabled
-          class="px-6 py-3 bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--color-bg-tertiary)] transition-colors border border-[var(--color-border)]">
-          Download
-        </button>
+        <!-- Two-column workspace -->
+        <div class="split-workspace">
+
+          <!-- Left: Thumbnail Grid -->
+          <div class="split-thumbnails">
+            <div id="range-groups-container">
+              <div class="range-group" data-range-index="0">
+                <span class="range-group-label">Range 1</span>
+                <div id="pdf-canvas-container" class="thumbnail-grid">
+                  <!-- Thumbnail cards will be dynamically inserted here -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Options Sidebar -->
+          <div class="split-sidebar">
+            <div class="sidebar-header">
+              <h3 id="sidebar-title">Split</h3>
+            </div>
+
+            <!-- Split/Extract/Delete mode content -->
+            <div id="split-mode-content">
+              <!-- Sidebar tabs -->
+              <div class="sidebar-tabs">
+                <button class="sidebar-tab active" data-sidebar-tab="range">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                  Range
+                </button>
+                <button class="sidebar-tab" data-sidebar-tab="pages">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                  </svg>
+                  Pages
+                </button>
+                <button class="sidebar-tab" data-sidebar-tab="size">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                  </svg>
+                  Size
+                </button>
+              </div>
+
+              <!-- Sidebar body -->
+              <div class="sidebar-body">
+                <!-- Range mode -->
+                <div class="range-mode-section">
+                  <label>Range mode:</label>
+                  <div class="range-mode-toggle">
+                    <button class="range-mode-btn active" data-mode="custom">Custom</button>
+                    <button class="range-mode-btn" data-mode="fixed">Fixed</button>
+                  </div>
+                </div>
+
+                <!-- Range inputs -->
+                <div id="range-input-section" class="range-input-section">
+                  <div class="range-row" data-range="1">
+                    <div class="range-row-header">
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M4 12h16M4 18h7" />
+                      </svg>
+                      Range 1
+                    </div>
+                    <div class="range-inputs">
+                      <label>from page</label>
+                      <input type="number" id="range-from-1" min="1" value="1">
+                      <label>to</label>
+                      <input type="number" id="range-to-1" min="1" value="1">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Add Range -->
+                <button id="add-range-btn" class="add-range-btn">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                  </svg>
+                  Add Range
+                </button>
+
+                <!-- Merge option -->
+                <div class="merge-option">
+                  <input type="checkbox" id="merge-ranges-checkbox">
+                  <label for="merge-ranges-checkbox">Merge all ranges in one PDF file.</label>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Sidebar CTA -->
+            <div class="sidebar-footer">
+              <button id="splitNowBtn" class="split-cta" disabled>
+                <span id="split-cta-label">Split PDF</span>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
@@ -168,52 +237,7 @@
     initialize();
   </script>
 
-  <!-- Mode button switching (standalone, no dependency on split.js init) -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const actionButtons = document.querySelectorAll('.toggle-option');
-      const activeClasses = ['bg-[var(--color-primary)]', 'hover:bg-[var(--color-primary-dark)]'];
-      const inactiveClasses = ['bg-[var(--color-bg-secondary)]', 'hover:bg-[var(--color-bg-tertiary)]'];
-      const labels = { split: 'Split Now', extract: 'Extract Pages', delete: 'Delete Pages', merge: 'Merge PDFs' };
 
-      function activateMode(mode) {
-        actionButtons.forEach(btn => {
-          activeClasses.forEach(c => btn.classList.remove(c));
-          inactiveClasses.forEach(c => btn.classList.add(c));
-        });
-
-        // Find and activate the matching button
-        actionButtons.forEach(btn => {
-          if (btn.getAttribute('data-option') === mode) {
-            inactiveClasses.forEach(c => btn.classList.remove(c));
-            activeClasses.forEach(c => btn.classList.add(c));
-          }
-        });
-
-        // Update action button text
-        const actionBtn = document.getElementById('splitNowBtn');
-        if (actionBtn) {
-          actionBtn.textContent = labels[mode] || 'Split Now';
-        }
-
-        console.log('Mode set to:', mode);
-      }
-
-      // Click handler for mode buttons
-      actionButtons.forEach(button => {
-        button.addEventListener('click', () => {
-          activateMode(button.getAttribute('data-option'));
-        });
-      });
-
-      // Read ?mode= from URL and auto-activate on page load
-      const urlParams = new URLSearchParams(window.location.search);
-      const initialMode = urlParams.get('mode');
-      if (initialMode && labels[initialMode]) {
-        activateMode(initialMode);
-      }
-    });
-  </script>
 </body>
 
 </html>

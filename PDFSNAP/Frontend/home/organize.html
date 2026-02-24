@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="nl" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organize PDF - PDFSnap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/design-system.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <script src="/js/themeToggle.js" defer></script>
+    <link rel="stylesheet" href="/footer.css">
+    <link rel="icon" href="/assets/favicon.ico" />
+</head>
+
+<body
+    class="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] min-h-screen transition-colors duration-300 flex flex-col">
+    <div id="navbar"></div>
+    <main class="max-w-7xl mx-auto p-8 pb-32 flex-grow">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-2">Organize PDF</h1>
+            <p class="text-[var(--color-text-secondary)]">Upload your PDF to reorganize its pages.</p>
+        </div>
+
+        <div id="dropzone-wrapper"
+            class="flex flex-col items-center justify-center text-center aspect-square max-w-3xl mx-auto border-2 border-dashed border-[var(--color-border)] rounded-xl p-12 bg-[var(--color-bg-secondary)] transition-all hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-bg-tertiary)] backdrop-blur-sm group">
+            <div
+                class="p-6 rounded-full bg-[var(--color-bg-tertiary)] group-hover:bg-[var(--color-primary-bg)] mb-4 transition-colors">
+                <svg class="w-12 h-12 text-[var(--color-primary)]" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+            </div>
+            <p class="text-xl font-semibold text-[var(--color-text-secondary)] mb-4">📄 Upload je PDF om te beginnen met
+                organiseren</p>
+            <label for="pdf-upload"
+                class="cursor-pointer px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg shadow-lg shadow-[var(--color-primary)]/20 hover:bg-[var(--color-primary-dark)] hover:shadow-[var(--color-primary)]/30 transition-all duration-300 hover:-translate-y-0.5">
+                Upload PDF
+            </label>
+            <p class="text-sm text-[var(--color-text-tertiary)] mt-3">of sleep een bestand hierheen</p>
+            <input id="pdf-upload" type="file" accept="application/pdf" class="hidden" />
+        </div>
+
+        <div id="editor-wrapper" class="hidden flex h-[80vh] gap-4 mt-8">
+        </div>
+    </main>
+
+    <div id="loading-overlay" class="hidden"></div>
+    <div id="footer"></div>
+
+    <script type="module">
+        import { getCurrentUser, updateNavigation } from '/js/auth.js';
+        import { maybeStoreRedirectUrl } from '/js/redirect.js';
+        import { initNavigation } from '/js/navigation.js';
+        import { initTheme } from '/js/theme.js';
+        import { initHomeNav } from '/js/homeNavLogic.js';
+        import { init } from '/home/organize.js';
+
+        async function initializeNavbar() {
+            const navbar = document.getElementById('navbar');
+            if (navbar) {
+                const navHtml = await fetch('/components/homeNav.html').then(r => r.text());
+                navbar.innerHTML = navHtml;
+                initNavigation();
+                initTheme();
+                initHomeNav();
+                const user = getCurrentUser();
+                if (user) {
+                    updateNavigation();
+                }
+            }
+        }
+
+        async function initialize() {
+            try {
+                await initializeNavbar();
+                maybeStoreRedirectUrl();
+                const footerHtml = await fetch('/footer.html').then(r => r.text());
+                document.getElementById('footer').innerHTML = footerHtml;
+
+                document.addEventListener("DOMContentLoaded", () => {
+                    if (typeof init === "function") {
+                        init();
+                    }
+                });
+
+            } catch (error) {
+                console.error('Initialization error', error);
+            }
+        }
+
+        initialize();
+    </script>
+</body>
+
+</html>
