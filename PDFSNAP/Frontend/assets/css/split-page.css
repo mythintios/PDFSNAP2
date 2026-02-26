@@ -561,29 +561,7 @@
   white-space: nowrap;
 }
 
-.filename-bar .remove-btn {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-1);
-  padding: var(--spacing-1) var(--spacing-3);
-  border: none;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  cursor: pointer;
-  transition: all var(--transition-fast) var(--transition-ease);
-}
 
-.filename-bar .remove-btn:hover {
-  background: rgba(var(--rgb-primary), 0.1);
-  color: var(--color-primary);
-}
-
-.filename-bar .remove-btn svg {
-  width: 14px;
-  height: 14px;
-}
 
 /* ============================================
    Responsive: Stack on narrow screens

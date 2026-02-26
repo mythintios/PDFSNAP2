@@ -182,9 +182,26 @@ function showPostUploadState(fileName, file = null, pdfDocument = null) {
   fileState.pdfDocument = pdfDocument;
   fileState.totalPages = pdfDocument ? pdfDocument.numPages : 0;
 
-  // Populate page count badge
+  // Populate page count badge and file size
   if (pageCountBadge) {
     pageCountBadge.textContent = `${fileState.totalPages} page${fileState.totalPages !== 1 ? 's' : ''}`;
+  }
+  
+  const fileSizeDisplay = document.getElementById('file-size-display');
+  const fileSizeDot = document.getElementById('file-size-dot');
+  if (fileSizeDisplay && file) {
+    const bytes = file.size;
+    let formattedSize = '0 Bytes';
+    if (bytes > 0) {
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      formattedSize = parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+    fileSizeDisplay.textContent = formattedSize;
+    if (fileSizeDot) fileSizeDot.classList.remove('hidden');
+  } else if (fileSizeDot) {
+    fileSizeDot.classList.add('hidden');
   }
 
   // Set range-to to total pages

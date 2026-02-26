@@ -62,34 +62,43 @@
       <!-- PDF Preview Container (shown after file is loaded) -->
       <div id="pdf-preview-container" class="hidden mb-6">
 
-        <!-- Filename bar -->
-        <div id="filename-bar" class="filename-bar">
-          <svg class="file-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-          </svg>
-          <span id="filename-display" class="file-name"></span>
-          <span id="page-count-badge" class="page-count-badge"></span>
-          <button id="remove-file-btn" class="remove-btn">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-            Verwijder
-          </button>
-        </div>
-
         <!-- Two-column workspace -->
         <div class="split-workspace">
 
-          <!-- Left: Thumbnail Grid -->
-          <div class="split-thumbnails">
-            <div id="range-groups-container">
-              <div class="range-group" data-range-index="0">
-                <span class="range-group-label">Range 1</span>
-                <div id="pdf-canvas-container" class="thumbnail-grid">
-                  <!-- Thumbnail cards will be dynamically inserted here -->
+          <!-- Left: File Card (mimicking secure.html preview card) -->
+          <div
+            class="secure-pdf-preview-card dashboard-card relative flex flex-col p-4 rounded-xl shadow-lg transition-all duration-300 hover:shadow-xl hover:ring-2 hover:ring-[var(--color-primary)]/20 group flex-1 min-w-0 bg-[var(--color-bg-secondary)] border border-[var(--color-border)]">
+
+            <!-- Thumbnail container acting as the canvas background -->
+            <div
+              class="pdf-thumbnail-container flex-shrink-0 w-full bg-[var(--color-bg-tertiary)] rounded-lg shadow-sm border border-[var(--color-border)] relative mb-3 overflow-y-auto max-h-[70vh] p-6">
+
+              <!-- Dashboard-consistent close button (overlay style, top-right) -->
+              <button id="remove-file-btn"
+                class="pdf-remove-btn absolute top-3 right-3 z-10 p-2 bg-white/90 dark:bg-slate-800/90 text-[var(--color-text-tertiary)] hover:text-[var(--color-error)] rounded-full hover:bg-white dark:hover:bg-slate-800 shadow-lg backdrop-blur-sm transition-all duration-200 opacity-0 group-hover:opacity-100"
+                title="Verwijder bestand">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              <div id="range-groups-container">
+                <div class="range-group" data-range-index="0">
+                  <span class="range-group-label">Range 1</span>
+                  <div id="pdf-canvas-container" class="thumbnail-grid">
+                    <!-- Thumbnail cards will be dynamically inserted here -->
+                  </div>
                 </div>
               </div>
+            </div>
+
+            <!-- File Info Footer -->
+            <div class="pdf-file-info text-center mt-1">
+              <h3 id="filename-display"
+                class="pdf-file-name text-sm font-semibold text-[var(--color-text-primary)] truncate mb-1"></h3>
+              <p class="pdf-file-size text-xs text-[var(--color-text-secondary)]"><span
+                  id="page-count-badge"></span><span id="file-size-dot" class="hidden"> • </span><span
+                  id="file-size-display"></span></p>
             </div>
           </div>
 
