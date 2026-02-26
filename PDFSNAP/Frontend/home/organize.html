@@ -8,45 +8,152 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="/assets/css/design-system.css">
     <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/split-page.css">
     <script src="/js/themeToggle.js" defer></script>
     <link rel="stylesheet" href="/footer.css">
     <link rel="icon" href="/assets/favicon.ico" />
+    <!-- PDF Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <style>
+        .page-thumbnail-card {
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+        .page-thumbnail-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .organize-add-card {
+            width: 160px;
+            height: 220px;
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--color-text-tertiary);
+        }
+
+        .organize-add-card:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background: var(--color-primary-bg);
+        }
+
+        /* Grid for pages */
+        .organize-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 2rem;
+            justify-items: center;
+        }
+    </style>
 </head>
 
-<body
-    class="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] min-h-screen transition-colors duration-300 flex flex-col">
+<body class="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] min-h-screen transition-colors duration-300 flex flex-col">
     <div id="navbar"></div>
     <main class="max-w-7xl mx-auto p-8 pb-32 flex-grow">
-        <div class="mb-8">
-            <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-2">Organize PDF</h1>
-            <p class="text-[var(--color-text-secondary)]">Upload your PDF to reorganize its pages.</p>
-        </div>
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-2">Organize PDF</h1>
+        <p class="text-[var(--color-text-secondary)]">Upload je PDF om een handtekening toe te voegen</p>
+      </div>
 
-        <div id="dropzone-wrapper"
-            class="flex flex-col items-center justify-center text-center aspect-square max-w-3xl mx-auto border-2 border-dashed border-[var(--color-border)] rounded-xl p-12 bg-[var(--color-bg-secondary)] transition-all hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-bg-tertiary)] backdrop-blur-sm group">
+      <div id="dropzone-wrapper" class="flex flex-col items-center justify-center text-center aspect-square max-w-3xl mx-auto border-2 border-dashed border-[var(--color-border)] rounded-xl p-12 bg-[var(--color-bg-secondary)] transition-all hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-bg-tertiary)] backdrop-blur-sm group">
+        <div class="p-6 rounded-full bg-[var(--color-bg-tertiary)] group-hover:bg-[var(--color-primary-bg)] mb-4 transition-colors">
+          <svg class="w-12 h-12 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+        </div>
+        <p class="text-xl font-semibold text-[var(--color-text-secondary)] mb-4">📄 Upload je PDF om te beginnen met ondertekenen</p>
+        <label for="pdf-upload" class="cursor-pointer px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg shadow-lg shadow-[var(--color-primary)]/20 hover:bg-[var(--color-primary-dark)] hover:shadow-[var(--color-primary)]/30 transition-all duration-300 hover:-translate-y-0.5">
+          Upload PDF
+        </label>
+        <p class="text-sm text-[var(--color-text-tertiary)] mt-3">of sleep een bestand hierheen</p>
+        <input id="pdf-upload" type="file" accept="application/pdf" class="hidden" />
+      </div>
+
+        <!-- Workspace Container -->
+        <div id="editor-wrapper" class="hidden flex flex-col gap-6 w-full">
             <div
-                class="p-6 rounded-full bg-[var(--color-bg-tertiary)] group-hover:bg-[var(--color-primary-bg)] mb-4 transition-colors">
-                <svg class="w-12 h-12 text-[var(--color-primary)]" fill="none" stroke="currentColor"
-                    viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                </svg>
-            </div>
-            <p class="text-xl font-semibold text-[var(--color-text-secondary)] mb-4">📄 Upload je PDF om te beginnen met
-                organiseren</p>
-            <label for="pdf-upload"
-                class="cursor-pointer px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg shadow-lg shadow-[var(--color-primary)]/20 hover:bg-[var(--color-primary-dark)] hover:shadow-[var(--color-primary)]/30 transition-all duration-300 hover:-translate-y-0.5">
-                Upload PDF
-            </label>
-            <p class="text-sm text-[var(--color-text-tertiary)] mt-3">of sleep een bestand hierheen</p>
-            <input id="pdf-upload" type="file" accept="application/pdf" class="hidden" />
-        </div>
+                class="split-workspace min-h-[600px] w-full border border-[var(--color-border)] rounded-xl overflow-hidden bg-[var(--color-bg-secondary)]">
+                <!-- Main Grid Area -->
+                <div class="split-thumbnails p-8">
+                    <div id="organize-grid" class="thumbnail-grid">
+                        <!-- Pages will be rendered here -->
 
-        <div id="editor-wrapper" class="hidden flex h-[80vh] gap-4 mt-8">
+                        <!-- Add more files card -->
+                        <label for="pdf-upload-more" class="organize-add-card">
+                            <input id="pdf-upload-more" type="file" accept="application/pdf" class="hidden" multiple />
+                            <div
+                                class="w-10 h-10 rounded-full bg-[var(--color-bg-tertiary)] flex items-center justify-center mb-2">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4v16m8-8H4" />
+                                </svg>
+                            </div>
+                            <span class="text-sm font-medium">Add more files</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Sidebar for controls -->
+                <div class="split-sidebar w-80 border-l border-[var(--color-border)] bg-[var(--color-bg-tertiary)]">
+                    <div class="p-6 flex flex-col h-full">
+                        <h3 class="text-lg font-bold mb-6">Organize settings</h3>
+
+                        <div class="flex-grow space-y-6">
+                            <!-- Cloud Save Toggle -->
+                            <div
+                                class="flex items-center justify-between p-4 bg-[var(--color-bg-secondary)] rounded-xl border border-[var(--color-border)]">
+                                <div>
+                                    <p class="text-sm font-semibold">Save to cloud</p>
+                                    <p class="text-xs text-[var(--color-text-tertiary)]">Auto-upload after processing
+                                    </p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="cloud-save-toggle" class="sr-only peer">
+                                    <div
+                                        class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-[var(--color-primary)]">
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl">
+                                <p class="text-xs text-blue-400 leading-relaxed">
+                                    Reorder pages by dragging and dropping them into your preferred sequence.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-auto pt-6 border-t border-[var(--color-border)]">
+                            <button id="organize-btn"
+                                class="w-full py-4 bg-[var(--color-primary)] text-white rounded-xl font-bold hover:bg-[var(--color-primary-dark)] transition-all flex items-center justify-center gap-2 group">
+                                Organize PDF
+                                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 
-    <div id="loading-overlay" class="hidden"></div>
+    <div id="loading-overlay"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center">
+        <div class="bg-[var(--color-bg-secondary)] p-8 rounded-2xl shadow-2xl flex flex-col items-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--color-primary)] mb-4"></div>
+            <p class="text-lg font-medium">Processing your PDF...</p>
+        </div>
+    </div>
     <div id="footer"></div>
 
     <script type="module">
@@ -79,11 +186,10 @@
                 const footerHtml = await fetch('/footer.html').then(r => r.text());
                 document.getElementById('footer').innerHTML = footerHtml;
 
-                document.addEventListener("DOMContentLoaded", () => {
-                    if (typeof init === "function") {
-                        init();
-                    }
-                });
+                // Call init from organize.js
+                if (typeof init === "function") {
+                    init();
+                }
 
             } catch (error) {
                 console.error('Initialization error', error);
