@@ -41,28 +41,28 @@ function updateIcons(isDark) {
 function applyThemeTransition(isDark) {
   const html = document.documentElement;
   const transitionDuration = 300; // ms
-  
+
   // Add transition class to all theme-aware elements
   const themeElements = document.querySelectorAll(
     '.dashboard-modal, .dashboard-menu, .dashboard-dropdown, .dashboard-popover, ' +
     '.dashboard-input, .dashboard-select, .dashboard-textarea, ' +
     '.dashboard-button, .dashboard-button-primary'
   );
-  
+
   themeElements.forEach(el => {
     el.classList.add('theme-transition');
   });
-  
+
   // Set transition duration
   html.style.setProperty('--theme-transition-duration', `${transitionDuration}ms`);
-  
+
   // Apply theme change
   if (isDark) {
     html.classList.add('dark');
   } else {
     html.classList.remove('dark');
   }
-  
+
   // Remove transition class after animation
   setTimeout(() => {
     themeElements.forEach(el => {
@@ -75,13 +75,13 @@ function applyThemeTransition(isDark) {
 function toggleTheme() {
   const html = document.documentElement;
   const isDark = !html.classList.contains('dark');
-  
+
   // Apply smooth transition
   applyThemeTransition(isDark);
-  
+
   // Save preference
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  
+
   // Update icons with animation
   updateIcons(isDark);
 }
@@ -89,7 +89,7 @@ function toggleTheme() {
 // Add system preference listener
 function setupSystemPreferenceListener() {
   const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  
+
   darkModeMediaQuery.addEventListener('change', (e) => {
     // Only apply system preference if user hasn't set a preference
     if (!localStorage.getItem('theme')) {
@@ -104,7 +104,7 @@ function setupSystemPreferenceListener() {
 function preventThemeFlicker() {
   // Add a class to body to prevent transitions during initial load
   document.body.classList.add('theme-loading');
-  
+
   // Remove the class after a short delay
   setTimeout(() => {
     document.body.classList.remove('theme-loading');
@@ -114,7 +114,7 @@ function preventThemeFlicker() {
 // Initialize theme from localStorage or system preference
 export function initTheme() {
   preventThemeFlicker();
-  
+
   const userTheme = localStorage.getItem('theme');
   const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   let isDark = false;
@@ -123,7 +123,7 @@ export function initTheme() {
     document.documentElement.classList.add('dark');
     isDark = true;
   }
-  
+
   updateIcons(isDark);
   attachToggleListener();
   setupSystemPreferenceListener();
