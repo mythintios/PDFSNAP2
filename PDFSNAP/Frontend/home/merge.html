@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl" class="dark">
+<html lang="nl">
 
 <head>
   <meta charset="UTF-8" />
@@ -8,41 +8,210 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="/assets/css/design-system.css">
   <link rel="stylesheet" href="/assets/css/components.css">
+  <!-- Include split-page.css to reuse merge-file-grid and workspace styles -->
+  <link rel="stylesheet" href="/assets/css/split-page.css">
   <script src="/js/themeToggle.js" defer></script>
   <link rel="stylesheet" href="/footer.css">
   <link rel="icon" href="/assets/favicon.ico" />
+  <!-- PDF.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <style>
+    .pdf-card-wrap {
+      width: 160px;
+      height: 220px;
+      perspective: 1000px;
+    }
+
+    .merge-file-card.opacity-40 {
+      opacity: 0.4;
+      transform: scale(0.95);
+    }
+
+    .merge-file-card.drag-over {
+      border: 2px solid var(--color-primary) !important;
+      background: var(--color-primary-bg);
+      border-radius: var(--radius-md);
+    }
+
+    .animate-spin {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Prevent text selection during drag */
+    .merge-file-card {
+      user-select: none;
+      -webkit-user-drag: element;
+    }
+
+    /* Custom scrollbar for preview area */
+    .split-thumbnails::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .split-thumbnails::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .split-thumbnails::-webkit-scrollbar-thumb {
+      background: var(--color-border);
+      border-radius: 10px;
+    }
+
+    .split-thumbnails::-webkit-scrollbar-thumb:hover {
+      background: var(--color-text-tertiary);
+    }
+  </style>
 </head>
 
 <body
   class="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] min-h-screen transition-colors duration-300 flex flex-col">
   <div id="navbar"></div>
-  <main class="max-w-7xl mx-auto p-8 pb-32 flex-grow">
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-2">Merge PDFs</h1>
-      <p class="text-[var(--color-text-secondary)]">Upload your PDFs to merge them into a single file.</p>
-    </div>
+  <main class="flex-grow p-8 pb-32">
+    <div class="max-w-7xl mx-auto min-h-[calc(100vh-200px)]">
+      <h1 class="text-2xl font-bold mb-4">Merge PDFs</h1>
 
-    <div id="dropzone-wrapper"
-      class="flex flex-col items-center justify-center text-center aspect-square max-w-3xl mx-auto border-2 border-dashed border-[var(--color-border)] rounded-xl p-12 bg-[var(--color-bg-secondary)] transition-all hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-bg-tertiary)] backdrop-blur-sm group">
-      <div
-        class="p-6 rounded-full bg-[var(--color-bg-tertiary)] group-hover:bg-[var(--color-primary-bg)] mb-4 transition-colors">
-        <svg class="w-12 h-12 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-        </svg>
+      <!-- Action Buttons -->
+      <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+        <p class="text-[var(--color-text-secondary)]">Upload your PDFs to merge them into a single file.</p>
+
+        <!-- Controls Container (Visible after upload) -->
+        <div id="merge-controls" class="hidden flex items-center gap-6">
+          <!-- Auto-save Toggle -->
+          <label class="flex items-center cursor-pointer gap-3 select-none group">
+            <span
+              class="text-sm font-medium text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-colors">Auto-save
+              to cloud</span>
+            <div class="relative">
+              <input type="checkbox" id="auto-save-toggle" class="sr-only peer">
+              <div
+                class="w-11 h-6 bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[var(--color-primary)]/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--color-primary)] peer-checked:border-[var(--color-primary)]">
+              </div>
+            </div>
+          </label>
+
+          <!-- Sorting Buttons -->
+          <div
+            class="flex items-center bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] rounded-lg p-1">
+            <button id="sort-az"
+              class="p-2 hover:bg-[var(--color-bg-secondary)] rounded-md transition-colors text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+              title="Sort A-Z">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+              </svg>
+            </button>
+            <button id="sort-za"
+              class="p-2 hover:bg-[var(--color-bg-secondary)] rounded-md transition-colors text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
+              title="Sort Z-A">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 4h13M3 8h9m-9 4h6m4 0l4 4m0 0l4-4m-4 4v-12" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
-      <p class="text-xl font-semibold text-[var(--color-text-secondary)] mb-4">📄 Upload je PDF om te beginnen met
-        samenvoegen</p>
-      <label for="pdf-upload"
-        class="cursor-pointer px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg shadow-lg shadow-[var(--color-primary)]/20 hover:bg-[var(--color-primary-dark)] hover:shadow-[var(--color-primary)]/30 transition-all duration-300 hover:-translate-y-0.5">
-        Upload PDF
-      </label>
-      <p class="text-sm text-[var(--color-text-tertiary)] mt-3">of sleep een bestand hierheen</p>
-      <input id="pdf-upload" type="file" accept="application/pdf" multiple class="hidden" />
-    </div>
 
-    <div id="editor-wrapper" class="hidden flex h-[80vh] gap-4 mt-8">
-      <!-- Content added by JS -->
+      <!-- Upload Zone (full-width, shown before file is loaded) -->
+      <div id="uploadZone"
+        class="border-2 border-dashed border-[var(--color-border)] rounded-xl p-16 text-center hover:border-[var(--color-primary)] transition-all duration-300 cursor-pointer bg-[var(--color-bg-secondary)] hover:bg-[var(--color-bg-tertiary)] mb-6">
+        <input type="file" accept=".pdf" multiple class="hidden" id="pdf-upload">
+        <div class="upload-icon mx-auto mb-5">
+          <svg class="w-12 h-12 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+        </div>
+        <p class="text-xl font-semibold text-[var(--color-text-primary)] mb-2">📄 Upload je PDF om te beginnen met
+          samenvoegen</p>
+        <p class="text-sm text-[var(--color-text-secondary)] mb-6">of sleep een bestand hierheen</p>
+        <label for="pdf-upload" class="upload-cta-button cursor-pointer">Upload PDF</label>
+      </div>
+
+      <!-- PDF Preview Container (shown after file is loaded) -->
+      <div id="pdf-preview-container" class="hidden mb-6">
+        <!-- Reorder Info Box -->
+        <div
+          class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/30 rounded-xl p-4 mb-6 flex items-center gap-3">
+          <div
+            class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-800/50 flex items-center justify-center flex-shrink-0 text-blue-600 dark:text-blue-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <p class="text-sm text-blue-800 dark:text-blue-300">To change the order of your PDFs, drag and drop the files
+            as you want.</p>
+        </div>
+
+        <!-- Two-column workspace -->
+        <div class="split-workspace min-h-[600px]">
+          <!-- Left: Thumbnail Grid (Merge Mode) -->
+          <div class="split-thumbnails p-8">
+            <div class="merge-file-grid" id="merge-grid">
+              <!-- Dynamically populated files will go here -->
+
+              <!-- Add more files card -->
+              <label for="pdf-upload-more" class="merge-add-card">
+                <input type="file" accept=".pdf" multiple class="hidden" id="pdf-upload-more">
+                <div
+                  class="w-12 h-12 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center shadow-md mb-2">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                  </svg>
+                </div>
+                <span>Add more files</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right: Options Sidebar -->
+          <div class="split-sidebar h-full min-h-[400px]">
+            <div class="sidebar-header">
+              <h3 id="sidebar-title">Merge PDF</h3>
+            </div>
+
+            <div class="sidebar-body py-6">
+              <div
+                class="merge-info-box bg-[var(--color-bg-tertiary)] border-[var(--color-border)] p-4 rounded-xl flex gap-3">
+                <div
+                  class="w-8 h-8 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div class="text-sm text-[var(--color-text-secondary)]">
+                  <p class="font-medium mb-1">Select more PDF files</p>
+                  <p class="leading-relaxed">Click 'Add more files' or hold Ctrl to select multiple PDFs at once.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sidebar CTA -->
+            <div class="sidebar-footer">
+              <button id="mergeNowBtn" disabled
+                class="split-cta group bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] shadow-lg shadow-[var(--color-primary)]/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:shadow-none">
+                <span id="merge-cta-label">Merge PDF</span>
+                <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none"
+                  stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -79,11 +248,14 @@
         const footerHtml = await fetch('/footer.html').then(r => r.text());
         document.getElementById('footer').innerHTML = footerHtml;
 
-        document.addEventListener("DOMContentLoaded", () => {
+        // Call init directly - DOM is already loaded after async fetches above
+        try {
           if (typeof init === "function") {
-            init();
+            await init();
           }
-        });
+        } catch (e) {
+          console.warn('merge.js init error:', e);
+        }
 
       } catch (error) {
         console.error('Initialization error', error);
