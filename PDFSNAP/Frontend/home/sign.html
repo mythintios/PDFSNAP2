@@ -1,95 +1,361 @@
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
- <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Sign PDF - PDFSnap</title>
- <script src="https://cdn.tailwindcss.com"></script>
- <link rel="stylesheet" href="/assets/css/design-system.css">
- <link rel="stylesheet" href="/assets/css/components.css">
- <script src="/js/themeToggle.js" defer></script>
- <link rel="stylesheet" href="/footer.css">
- <link rel="icon" href="/assets/favicon.ico" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign PDF - PDFSnap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/sign-page.css">
+  <script src="/js/themeToggle.js" defer></script>
+  <link rel="stylesheet" href="/footer.css">
+  <link rel="icon" href="/assets/favicon.ico" />
+  <!-- PDF.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
 </head>
-<body class="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] min-h-screen transition-colors duration-300 flex flex-col">
-    <div id="navbar"></div>
-    <main class="max-w-7xl mx-auto p-8 pb-32 flex-grow">
-      <div class="mb-8">
-        <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-2">Sign PDF</h1>
-        <p class="text-[var(--color-text-secondary)]">Upload je PDF om een handtekening toe te voegen</p>
-      </div>
 
-      <div id="dropzone-wrapper" class="flex flex-col items-center justify-center text-center aspect-square max-w-3xl mx-auto border-2 border-dashed border-[var(--color-border)] rounded-xl p-12 bg-[var(--color-bg-secondary)] transition-all hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-bg-tertiary)] backdrop-blur-sm group">
-        <div class="p-6 rounded-full bg-[var(--color-bg-tertiary)] group-hover:bg-[var(--color-primary-bg)] mb-4 transition-colors">
-          <svg class="w-12 h-12 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+<body
+  class="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] min-h-screen transition-colors duration-300 flex flex-col">
+  <div id="navbar"></div>
+
+  <!-- ======== STATE 1: Upload Dropzone ======== -->
+  <main id="upload-state" class="max-w-7xl mx-auto p-8 pb-32 flex-grow">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-2">Sign PDF</h1>
+      <p class="text-[var(--color-text-secondary)]">Upload je PDF om een handtekening toe te voegen</p>
+    </div>
+
+    <div id="dropzone-wrapper"
+      class="flex flex-col items-center justify-center text-center aspect-square max-w-3xl mx-auto border-2 border-dashed border-[var(--color-border)] rounded-xl p-12 bg-[var(--color-bg-secondary)] transition-all hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-bg-tertiary)] backdrop-blur-sm group">
+      <div
+        class="p-6 rounded-full bg-[var(--color-bg-tertiary)] group-hover:bg-[var(--color-primary-bg)] mb-4 transition-colors">
+        <svg class="w-12 h-12 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+        </svg>
+      </div>
+      <p class="text-xl font-semibold text-[var(--color-text-secondary)] mb-4">📄 Upload je PDF om te beginnen met
+        ondertekenen</p>
+      <label for="pdf-upload"
+        class="cursor-pointer px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg shadow-lg shadow-[var(--color-primary)]/20 hover:bg-[var(--color-primary-dark)] hover:shadow-[var(--color-primary)]/30 transition-all duration-300 hover:-translate-y-0.5">
+        Upload PDF
+      </label>
+      <p class="text-sm text-[var(--color-text-tertiary)] mt-3">of sleep een bestand hierheen</p>
+      <input id="pdf-upload" type="file" accept="application/pdf" class="hidden" />
+    </div>
+  </main>
+
+  <!-- ======== STATE 2: Signing Workspace ======== -->
+  <div id="workspace-state" class="sign-workspace hidden">
+
+    <!-- Left: Thumbnail Sidebar -->
+    <div id="thumb-sidebar" class="sign-thumbnails-sidebar">
+      <!-- Thumbnails inserted by JS -->
+    </div>
+
+    <!-- Center: Canvas Area -->
+    <div class="sign-canvas-area">
+      <!-- Page toolbar -->
+      <div class="sign-page-toolbar">
+        <button id="prev-page-btn" title="Vorige pagina">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>
-        </div>
-        <p class="text-xl font-semibold text-[var(--color-text-secondary)] mb-4">📄 Upload je PDF om te beginnen met ondertekenen</p>
-        <label for="pdf-upload" class="cursor-pointer px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg shadow-lg shadow-[var(--color-primary)]/20 hover:bg-[var(--color-primary-dark)] hover:shadow-[var(--color-primary)]/30 transition-all duration-300 hover:-translate-y-0.5">
-          Upload PDF
-        </label>
-        <p class="text-sm text-[var(--color-text-tertiary)] mt-3">of sleep een bestand hierheen</p>
-        <input id="pdf-upload" type="file" accept="application/pdf" class="hidden" />
+        </button>
+        <button id="next-page-btn" title="Volgende pagina">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+        <span id="page-indicator" class="page-indicator">1 / 1</span>
+        <span id="toolbar-filename" class="toolbar-filename"></span>
       </div>
-    </main>
 
-    <div id="loading-overlay" class="hidden"></div>
-    <div id="footer"></div>
+      <!-- Canvas -->
+      <div class="sign-canvas-wrapper" id="canvas-wrapper">
+        <div class="sign-canvas-drop-zone" id="canvas-drop-zone">
+          <!-- All PDF pages rendered here dynamically -->
+        </div>
+        <div class="sign-drop-tooltip" id="drop-tooltip">Drag and drop the signature fields onto the document</div>
+      </div>
 
-    <script type="module">
-      import { getCurrentUser, updateNavigation } from '/js/auth.js';
-      import { maybeStoreRedirectUrl } from '/js/redirect.js';
-      import { initNavigation } from '/js/navigation.js';
-      import { initTheme } from '/js/theme.js';
-      import { initHomeNav } from '/js/homeNavLogic.js';
-      import { init } from '/home/fillin.js';
-      
-      async function initializeNavbar() {
-        const navbar = document.getElementById('navbar');
-        if (navbar) {
-          const navHtml = await fetch('/components/homeNav.html').then(r => r.text());
-          navbar.innerHTML = navHtml;
-          initNavigation();
-          initTheme();
-          initHomeNav();
-          const user = getCurrentUser();
-          if (user) {
-            updateNavigation();
-          }
+      <!-- Floating action button -->
+      <label class="sign-fab" for="pdf-upload-more" title="Add more files">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        <span class="fab-badge" id="file-count-badge">1</span>
+        <input id="pdf-upload-more" type="file" accept="application/pdf" class="hidden" />
+      </label>
+    </div>
+
+    <!-- Right: Signing Options Sidebar -->
+    <div class="sign-options-sidebar">
+      <div class="sign-options-header">
+        <h3>Signing options</h3>
+      </div>
+
+      <!-- Type -->
+      <div class="sign-type-section">
+        <div class="section-label">Type</div>
+        <div class="sign-type-cards">
+          <div class="sign-type-card active" data-type="simple">
+            <svg class="type-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+            <span class="type-label">Simple Signature</span>
+          </div>
+          <div class="sign-type-card" data-type="digital">
+            <span class="premium-star">⭐</span>
+            <svg class="type-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span class="type-label">Digital Signature</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Required Fields -->
+      <div class="sign-fields-section">
+        <div class="section-label">Required fields</div>
+
+        <div class="sign-field-row" draggable="true" data-field-type="signature">
+          <div class="grip-handle"><span></span><span></span><span></span></div>
+          <div class="field-icon sig-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </div>
+          <span class="field-label">Signature</span>
+          <span class="field-preview signature-preview" id="sig-preview-text"></span>
+          <button class="field-edit-btn" title="Edit" data-edit="signature">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Fields -->
+      <div class="sign-fields-section">
+        <div class="section-label">Optional fields</div>
+
+        <div class="sign-field-row" draggable="true" data-field-type="initials">
+          <div class="grip-handle"><span></span><span></span><span></span></div>
+          <div class="field-icon initials-icon">AC</div>
+          <span class="field-label">Initials</span>
+          <span class="field-preview initials-preview" id="initials-preview-text"></span>
+          <button class="field-edit-btn" title="Edit" data-edit="initials">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sign-field-row" draggable="true" data-field-type="name">
+          <div class="grip-handle"><span></span><span></span><span></span></div>
+          <div class="field-icon name-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <span class="field-label">Name</span>
+          <span class="field-preview"></span>
+        </div>
+
+        <div class="sign-field-row" draggable="true" data-field-type="date">
+          <div class="grip-handle"><span></span><span></span><span></span></div>
+          <div class="field-icon date-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span class="field-label">Date</span>
+          <span class="field-preview"></span>
+        </div>
+
+        <div class="sign-field-row" draggable="true" data-field-type="text">
+          <div class="grip-handle"><span></span><span></span><span></span></div>
+          <div class="field-icon text-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+            </svg>
+          </div>
+          <span class="field-label">Text</span>
+          <span class="field-preview"></span>
+        </div>
+
+        <div class="sign-field-row" draggable="true" data-field-type="stamp">
+          <div class="grip-handle"><span></span><span></span><span></span></div>
+          <div class="field-icon stamp-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2m-16 0H3" />
+            </svg>
+          </div>
+          <span class="field-label">Company Stamp</span>
+          <span class="field-preview"></span>
+        </div>
+      </div>
+
+      <!-- Sign CTA -->
+      <div class="sign-cta-wrapper">
+        <button class="sign-cta-btn" id="sign-cta-btn">
+          Sign
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== MODAL: Who will sign? ======== -->
+  <div class="sign-modal-overlay" id="who-sign-modal">
+    <div class="sign-modal-card">
+      <div class="modal-question">Who will sign this document?</div>
+      <div class="sign-modal-choices">
+        <div class="sign-modal-choice" id="choice-only-me">
+          <div class="choice-illustration">✍️</div>
+          <button class="choice-btn">Only me</button>
+          <div class="choice-desc">Sign this document</div>
+        </div>
+        <div class="sign-modal-choice" id="choice-several">
+          <div class="choice-illustration">👥</div>
+          <button class="choice-btn">Several people</button>
+          <div class="choice-desc">Invite others to sign</div>
+        </div>
+      </div>
+      <div class="sign-modal-footer">
+        Uploaded documents: <strong id="uploaded-filename">document.pdf</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== MODAL: Set signature details ======== -->
+  <div class="sign-modal-overlay" id="sig-details-modal">
+    <div class="sig-details-modal-card">
+      <div class="sig-details-header">
+        <h2>Set your signature details</h2>
+      </div>
+
+      <div class="sig-details-inputs">
+        <div class="input-group">
+          <label for="sig-fullname">Full name:</label>
+          <input type="text" id="sig-fullname" placeholder="Your name" autocomplete="name" />
+        </div>
+        <div class="input-group initials-group">
+          <label for="sig-initials">Initials:</label>
+          <input type="text" id="sig-initials" placeholder="AB" maxlength="4" />
+        </div>
+      </div>
+
+      <div class="sig-details-tabs">
+        <button class="sig-details-tab active" data-sig-tab="signature">
+          <svg class="tab-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+          Signature
+        </button>
+        <button class="sig-details-tab" data-sig-tab="initials">AC Initials</button>
+        <button class="sig-details-tab" data-sig-tab="stamp">
+          <svg class="tab-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          Company Stamp
+        </button>
+      </div>
+
+      <!-- Font style options -->
+      <div class="sig-font-list" id="sig-font-list">
+        <label class="sig-font-option">
+          <input type="radio" name="sig-font" value="font-dancing" checked />
+          <span class="font-preview font-dancing" data-sig-preview></span>
+        </label>
+        <label class="sig-font-option">
+          <input type="radio" name="sig-font" value="font-vibes" />
+          <span class="font-preview font-vibes" data-sig-preview></span>
+        </label>
+        <label class="sig-font-option">
+          <input type="radio" name="sig-font" value="font-satisfy" />
+          <span class="font-preview font-satisfy" data-sig-preview></span>
+        </label>
+        <label class="sig-font-option">
+          <input type="radio" name="sig-font" value="font-caveat" />
+          <span class="font-preview font-caveat" data-sig-preview></span>
+        </label>
+      </div>
+
+      <!-- Color picker -->
+      <div class="sig-color-picker">
+        <span class="color-label">Color:</span>
+        <div class="sig-color-dot dot-black active" data-color="#333"></div>
+        <div class="sig-color-dot dot-red" data-color="#DC2626"></div>
+        <div class="sig-color-dot dot-blue" data-color="#2563EB"></div>
+        <div class="sig-color-dot dot-green" data-color="#16A34A"></div>
+      </div>
+
+      <div class="sig-details-footer">
+        <button class="cancel-btn" id="sig-cancel-btn">Cancel</button>
+        <button class="apply-btn" id="sig-apply-btn">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading-overlay" class="hidden"></div>
+  <div id="footer"></div>
+
+  <script type="module">
+    import { getCurrentUser, updateNavigation } from '/js/auth.js';
+    import { maybeStoreRedirectUrl } from '/js/redirect.js';
+    import { initNavigation } from '/js/navigation.js';
+    import { initTheme } from '/js/theme.js';
+    import { initHomeNav } from '/js/homeNavLogic.js';
+    import { initSignPage } from '/home/sign.js';
+
+    async function initializeNavbar() {
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        const navHtml = await fetch('/components/homeNav.html').then(r => r.text());
+        navbar.innerHTML = navHtml;
+        initNavigation();
+        initTheme();
+        initHomeNav();
+        const user = getCurrentUser();
+        if (user) {
+          updateNavigation();
         }
       }
-      
-      async function initialize() {
-        try {
-          await initializeNavbar();
-          maybeStoreRedirectUrl();
-          const footerHtml = await fetch('/footer.html').then(r => r.text());
-          document.getElementById('footer').innerHTML = footerHtml;
-      
-          // Hier komt de magic fix:
-          document.addEventListener("DOMContentLoaded", () => {
-            if (typeof init === "function") {
-              init();
-            }
-          });
-      
-        } catch (error) {
-          console.error('Initialization error', error);
-        }
+    }
+
+    async function initialize() {
+      try {
+        await initializeNavbar();
+        maybeStoreRedirectUrl();
+        const footerHtml = await fetch('/footer.html').then(r => r.text());
+        document.getElementById('footer').innerHTML = footerHtml;
+
+        // Initialize sign page logic
+        initSignPage();
+
+      } catch (error) {
+        console.error('Initialization error', error);
       }
-      
-      initialize();
-      </script>
+    }
+
+    initialize();
+  </script>
 </body>
-</html> 
 
-
-
-
-
-
-
-
-
-
+</html>

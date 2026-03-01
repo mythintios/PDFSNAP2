@@ -1,0 +1,1012 @@
+/* Sign Page — Workspace, Modals & Field Styles */
+
+/* ============================================
+   Google Fonts for signature previews
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Satisfy&family=Caveat:wght@400;700&display=swap');
+
+/* ============================================
+   Three-Column Workspace Layout
+   ============================================ */
+.sign-workspace {
+  display: flex;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  background: var(--color-bg-primary);
+}
+
+/* --- Left: Thumbnail Sidebar --- */
+.sign-thumbnails-sidebar {
+  width: 120px;
+  min-width: 100px;
+  flex-shrink: 0;
+  background: var(--color-bg-secondary);
+  border-right: 1px solid var(--color-border);
+  overflow-y: auto;
+  padding: var(--spacing-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
+.sign-thumbnails-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sign-thumbnails-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sign-thumbnails-sidebar::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: 4px;
+}
+
+.sign-thumb-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform var(--transition-fast) var(--transition-ease);
+}
+
+.sign-thumb-item:hover {
+  transform: scale(1.04);
+}
+
+.sign-thumb-item canvas {
+  width: 90px;
+  height: auto;
+  border-radius: var(--radius-base);
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-sm);
+  background: white;
+  transition: border-color var(--transition-fast) var(--transition-ease),
+    box-shadow var(--transition-fast) var(--transition-ease);
+}
+
+.sign-thumb-item.active canvas {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(var(--rgb-primary), 0.25), var(--shadow-md);
+}
+
+.sign-thumb-item .thumb-page-num {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* --- Center: Canvas Area --- */
+.sign-canvas-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-tertiary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Page navigation toolbar */
+.sign-page-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.sign-page-toolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  background: var(--color-bg-primary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast) var(--transition-ease);
+}
+
+.sign-page-toolbar button:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.sign-page-toolbar button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sign-page-toolbar .page-indicator {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  min-width: 80px;
+  text-align: center;
+}
+
+.sign-page-toolbar .toolbar-filename {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+/* Canvas wrapper */
+.sign-canvas-wrapper {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--spacing-4);
+  position: relative;
+}
+
+.sign-canvas-wrapper canvas {
+  box-shadow: var(--shadow-xl);
+  background: white;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Drop zone on the canvas for fields */
+.sign-canvas-drop-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 40px;
+}
+
+.sign-canvas-drop-zone.drag-over::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--rgb-primary), 0.08);
+  border: 2px dashed var(--color-primary);
+  border-radius: var(--radius-base);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Floating tooltip */
+.sign-drop-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-gray-800);
+  color: white;
+  padding: var(--spacing-3) var(--spacing-5);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  box-shadow: var(--shadow-xl);
+  pointer-events: none;
+  z-index: 15;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--transition-normal) var(--transition-ease);
+}
+
+.sign-drop-tooltip.visible {
+  opacity: 1;
+}
+
+/* Floating add-file button */
+.sign-fab {
+  position: absolute;
+  top: var(--spacing-4);
+  right: var(--spacing-4);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-fast) var(--transition-ease);
+  z-index: 20;
+}
+
+.sign-fab:hover {
+  background: var(--color-primary-dark);
+  transform: scale(1.08);
+  box-shadow: var(--shadow-xl);
+}
+
+.sign-fab svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sign-fab .fab-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-primary-dark);
+  color: white;
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+/* --- Right: Signing Options Sidebar --- */
+.sign-options-sidebar {
+  width: 300px;
+  min-width: 280px;
+  flex-shrink: 0;
+  background: var(--color-bg-secondary);
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
+.sign-options-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sign-options-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sign-options-sidebar::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: 4px;
+}
+
+.sign-options-header {
+  padding: var(--spacing-4) var(--spacing-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sign-options-header h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* Type toggle cards */
+.sign-type-section {
+  padding: var(--spacing-4) var(--spacing-5);
+}
+
+.sign-type-section .section-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--spacing-3);
+}
+
+.sign-type-cards {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+.sign-type-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast) var(--transition-ease);
+  background: var(--color-bg-primary);
+  position: relative;
+}
+
+.sign-type-card:hover {
+  border-color: var(--color-gray-300);
+  background: var(--color-bg-tertiary);
+}
+
+.sign-type-card.active {
+  border-color: var(--color-primary);
+  background: rgba(var(--rgb-primary), 0.04);
+}
+
+.sign-type-card .type-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-primary);
+}
+
+.sign-type-card .type-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.sign-type-card.active .type-label {
+  color: var(--color-primary);
+}
+
+.sign-type-card .premium-star {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 14px;
+}
+
+/* Fields sections */
+.sign-fields-section {
+  padding: var(--spacing-2) var(--spacing-5) var(--spacing-4);
+}
+
+.sign-fields-section .section-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--spacing-3);
+}
+
+/* Draggable field row */
+.sign-field-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+  margin-bottom: var(--spacing-2);
+  cursor: grab;
+  transition: all var(--transition-fast) var(--transition-ease);
+  user-select: none;
+}
+
+.sign-field-row:hover {
+  border-color: var(--color-gray-300);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.sign-field-row:active {
+  cursor: grabbing;
+  box-shadow: var(--shadow-md);
+}
+
+.sign-field-row .grip-handle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+  width: 14px;
+}
+
+.sign-field-row .grip-handle span {
+  display: block;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.sign-field-row .field-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.sign-field-row .field-icon.sig-icon {
+  background: rgba(var(--rgb-primary), 0.12);
+  color: var(--color-primary);
+}
+
+.sign-field-row .field-icon.initials-icon {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3B82F6;
+}
+
+.sign-field-row .field-icon.name-icon {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+}
+
+.sign-field-row .field-icon.date-icon {
+  background: rgba(245, 158, 11, 0.12);
+  color: #F59E0B;
+}
+
+.sign-field-row .field-icon.text-icon {
+  background: rgba(139, 92, 246, 0.12);
+  color: #8B5CF6;
+}
+
+.sign-field-row .field-icon.stamp-icon {
+  background: rgba(107, 114, 128, 0.12);
+  color: #6B7280;
+}
+
+.sign-field-row .field-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  flex-shrink: 0;
+}
+
+.sign-field-row .field-preview {
+  flex: 1;
+  text-align: right;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sign-field-row .field-preview.signature-preview {
+  font-family: 'Dancing Script', cursive;
+  font-size: 18px;
+  color: var(--color-text-primary);
+}
+
+.sign-field-row .field-preview.initials-preview {
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: var(--color-text-primary);
+}
+
+.sign-field-row .field-edit-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-base);
+  transition: all var(--transition-fast) var(--transition-ease);
+  flex-shrink: 0;
+}
+
+.sign-field-row .field-edit-btn:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+/* Sign CTA */
+.sign-cta-wrapper {
+  padding: var(--spacing-4) var(--spacing-5);
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.sign-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-fast) var(--transition-ease);
+  box-shadow: var(--shadow-base);
+}
+
+.sign-cta-btn:hover {
+  background: var(--color-primary-dark);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.sign-cta-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ============================================
+   Placed Fields on Canvas
+   ============================================ */
+.placed-field {
+  position: absolute;
+  border: 1px dashed var(--color-primary);
+  background: rgba(var(--rgb-primary), 0.06);
+  border-radius: var(--radius-base);
+  padding: var(--spacing-1) var(--spacing-2);
+  cursor: move;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  z-index: 10;
+  min-width: 80px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow var(--transition-fast) var(--transition-ease);
+}
+
+.placed-field:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.placed-field .remove-field {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-error);
+  color: white;
+  border: 2px solid white;
+  font-size: 10px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.placed-field:hover .remove-field {
+  display: flex;
+}
+
+/* ============================================
+   Modal: "Who will sign?" 
+   ============================================ */
+.sign-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal) var(--transition-ease),
+    visibility var(--transition-normal) var(--transition-ease);
+}
+
+.sign-modal-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sign-modal-card {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2xl);
+  max-width: 520px;
+  width: 90%;
+  overflow: hidden;
+  transform: translateY(20px) scale(0.97);
+  transition: transform var(--transition-normal) var(--transition-ease);
+}
+
+.sign-modal-overlay.visible .sign-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.sign-modal-card .modal-question {
+  text-align: center;
+  padding: var(--spacing-6) var(--spacing-6) var(--spacing-2);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.sign-modal-choices {
+  display: flex;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) var(--spacing-6) var(--spacing-5);
+  justify-content: center;
+}
+
+.sign-modal-choice {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-5) var(--spacing-4);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast) var(--transition-ease);
+  background: var(--color-bg-primary);
+  border: 1px solid transparent;
+}
+
+.sign-modal-choice:hover {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border);
+}
+
+.sign-modal-choice .choice-illustration {
+  width: 100px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+}
+
+.sign-modal-choice .choice-btn {
+  display: inline-block;
+  padding: var(--spacing-2) var(--spacing-4);
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-fast) var(--transition-ease);
+}
+
+.sign-modal-choice:hover .choice-btn {
+  background: var(--color-primary-dark);
+}
+
+.sign-modal-choice .choice-desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+.sign-modal-footer {
+  padding: var(--spacing-3) var(--spacing-5);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  background: var(--color-bg-secondary);
+}
+
+.sign-modal-footer strong {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ============================================
+   Modal: "Set your signature details"
+   ============================================ */
+.sig-details-modal-card {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2xl);
+  max-width: 600px;
+  width: 92%;
+  overflow: hidden;
+  transform: translateY(20px) scale(0.97);
+  transition: transform var(--transition-normal) var(--transition-ease);
+}
+
+.sign-modal-overlay.visible .sig-details-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.sig-details-header {
+  padding: var(--spacing-5) var(--spacing-6) var(--spacing-4);
+}
+
+.sig-details-header h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.sig-details-inputs {
+  display: flex;
+  gap: var(--spacing-4);
+  padding: 0 var(--spacing-6) var(--spacing-4);
+}
+
+.sig-details-inputs .input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.sig-details-inputs .input-group.initials-group {
+  flex: 0 0 100px;
+}
+
+.sig-details-inputs label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.sig-details-inputs input {
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  transition: border-color var(--transition-fast) var(--transition-ease);
+  outline: none;
+}
+
+.sig-details-inputs input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(var(--rgb-primary), 0.12);
+}
+
+/* Tabs */
+.sig-details-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 var(--spacing-6);
+}
+
+.sig-details-tab {
+  padding: var(--spacing-2) var(--spacing-4);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition-fast) var(--transition-ease);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.sig-details-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.sig-details-tab.active {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.sig-details-tab .tab-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Font style radio list */
+.sig-font-list {
+  padding: var(--spacing-4) var(--spacing-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
+.sig-font-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-3);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast) var(--transition-ease);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sig-font-option:last-child {
+  border-bottom: none;
+}
+
+.sig-font-option:hover {
+  background: var(--color-bg-secondary);
+}
+
+.sig-font-option input[type="radio"] {
+  accent-color: var(--color-success);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.sig-font-option .font-preview {
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+.sig-font-option .font-preview.font-dancing {
+  font-family: 'Dancing Script', cursive;
+}
+
+.sig-font-option .font-preview.font-vibes {
+  font-family: 'Great Vibes', cursive;
+}
+
+.sig-font-option .font-preview.font-satisfy {
+  font-family: 'Satisfy', cursive;
+}
+
+.sig-font-option .font-preview.font-caveat {
+  font-family: 'Caveat', cursive;
+}
+
+/* Color picker */
+.sig-color-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.sig-color-picker .color-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.sig-color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition-fast) var(--transition-ease),
+    border-color var(--transition-fast) var(--transition-ease);
+}
+
+.sig-color-dot:hover {
+  transform: scale(1.15);
+}
+
+.sig-color-dot.active {
+  border-color: var(--color-gray-600);
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--color-gray-400);
+}
+
+.sig-color-dot.dot-black {
+  background: #333;
+}
+
+.sig-color-dot.dot-red {
+  background: #DC2626;
+}
+
+.sig-color-dot.dot-blue {
+  background: #2563EB;
+}
+
+.sig-color-dot.dot-green {
+  background: #16A34A;
+}
+
+/* Modal footer */
+.sig-details-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) var(--spacing-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.sig-details-footer .cancel-btn {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color var(--transition-fast) var(--transition-ease);
+}
+
+.sig-details-footer .cancel-btn:hover {
+  color: var(--color-text-primary);
+}
+
+.sig-details-footer .apply-btn {
+  padding: var(--spacing-2) var(--spacing-5);
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background var(--transition-fast) var(--transition-ease);
+}
+
+.sig-details-footer .apply-btn:hover {
+  background: var(--color-primary-dark);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 900px) {
+  .sign-workspace {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 80px);
+  }
+
+  .sign-thumbnails-sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: var(--spacing-2) var(--spacing-3);
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    max-height: 120px;
+  }
+
+  .sign-options-sidebar {
+    width: 100%;
+    min-width: 0;
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .sign-canvas-area {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sign-modal-choices {
+    flex-direction: column;
+  }
+
+  .sig-details-inputs {
+    flex-direction: column;
+  }
+
+  .sig-details-inputs .input-group.initials-group {
+    flex: 1;
+  }
+}
