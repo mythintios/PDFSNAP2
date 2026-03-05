@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PDF Splitsen / Samenvoegen</title>
+  <title>PDF Splitsen</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="/assets/css/design-system.css">
   <link rel="stylesheet" href="/assets/css/components.css">
@@ -20,7 +20,7 @@
   <div id="navbar"></div>
   <main class="flex-grow p-8 pb-32">
     <div class="max-w-7xl mx-auto min-h-[calc(100vh-200px)]">
-      <h1 class="text-2xl font-bold mb-4">PDF Splitsen / Samenvoegen</h1>
+      <h1 id="page-title" class="text-2xl font-bold mb-4">PDF Splitsen</h1>
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-4 mb-8">
@@ -44,7 +44,7 @@
         </label>
       </div>
 
-      <!-- Upload Zone (full-width, shown before file is loaded) -->
+      <!-- Upload Zone: Split (full-width, shown before file is loaded) -->
       <div id="uploadZone"
         class="border-2 border-dashed border-[var(--color-border)] rounded-xl p-16 text-center hover:border-[var(--color-primary)] transition-all duration-300 cursor-pointer bg-[var(--color-bg-secondary)] hover:bg-[var(--color-bg-tertiary)] mb-6">
         <input type="file" accept=".pdf" class="hidden" id="fileInput">
@@ -57,6 +57,32 @@
         <p class="text-xl font-semibold text-[var(--color-text-primary)] mb-2">Upload je PDF om te beginnen</p>
         <p class="text-sm text-[var(--color-text-secondary)] mb-6">Sleep een bestand hierheen of klik om te bladeren</p>
         <label for="fileInput" class="upload-cta-button cursor-pointer">Upload PDF</label>
+      </div>
+
+      <!-- Upload Zone: Extract (shown when #extract hash) -->
+      <div id="extractUploadZone" class="hidden">
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold text-[var(--color-text-primary)] mb-2">Extract Pages</h1>
+          <p class="text-[var(--color-text-secondary)]">Upload your PDF to extract pages into a new file.</p>
+        </div>
+        <div id="extract-dropzone-wrapper"
+          class="flex flex-col items-center justify-center text-center aspect-square max-w-3xl mx-auto border-2 border-dashed border-[var(--color-border)] rounded-xl p-12 bg-[var(--color-bg-secondary)] transition-all hover:border-[var(--color-primary)]/50 hover:bg-[var(--color-bg-tertiary)] backdrop-blur-sm group">
+          <div
+            class="p-6 rounded-full bg-[var(--color-bg-tertiary)] group-hover:bg-[var(--color-primary-bg)] mb-4 transition-colors">
+            <svg class="w-12 h-12 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+          <p class="text-xl font-semibold text-[var(--color-text-secondary)] mb-4">📄 Upload je PDF om te beginnen met
+            extraheren</p>
+          <label for="extractFileInput"
+            class="cursor-pointer px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg shadow-lg shadow-[var(--color-primary)]/20 hover:bg-[var(--color-primary-dark)] hover:shadow-[var(--color-primary)]/30 transition-all duration-300 hover:-translate-y-0.5">
+            Upload PDF
+          </label>
+          <p class="text-sm text-[var(--color-text-tertiary)] mt-3">of sleep een bestand hierheen</p>
+          <input id="extractFileInput" type="file" accept="application/pdf" class="hidden" />
+        </div>
       </div>
 
       <!-- PDF Preview Container (shown after file is loaded) -->
@@ -89,6 +115,11 @@
                     <!-- Thumbnail cards will be dynamically inserted here -->
                   </div>
                 </div>
+              </div>
+
+              <!-- Extract mode: individual page grid with checkmarks -->
+              <div id="extract-pages-container" class="extract-pages-grid hidden">
+                <!-- Individual page thumbnails with checkmarks will be inserted here -->
               </div>
             </div>
 
@@ -137,46 +168,82 @@
 
               <!-- Sidebar body -->
               <div class="sidebar-body">
-                <!-- Range mode -->
-                <div class="range-mode-section">
-                  <label>Range mode:</label>
-                  <div class="range-mode-toggle">
-                    <button class="range-mode-btn active" data-mode="custom">Custom</button>
-                    <button class="range-mode-btn" data-mode="fixed">Fixed</button>
+                <!-- Range mode content (visible when Range tab active) -->
+                <div id="range-sidebar-content">
+                  <div class="range-mode-section">
+                    <label>Range mode:</label>
+                    <div class="range-mode-toggle">
+                      <button class="range-mode-btn active" data-mode="custom">Custom</button>
+                      <button class="range-mode-btn" data-mode="fixed">Fixed</button>
+                    </div>
+                  </div>
+
+                  <!-- Range inputs -->
+                  <div id="range-input-section" class="range-input-section">
+                    <div class="range-row" data-range="1">
+                      <div class="range-row-header">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h7" />
+                        </svg>
+                        Range 1
+                      </div>
+                      <div class="range-inputs">
+                        <label>from page</label>
+                        <input type="number" id="range-from-1" min="1" value="1">
+                        <label>to</label>
+                        <input type="number" id="range-to-1" min="1" value="1">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Add Range -->
+                  <button id="add-range-btn" class="add-range-btn">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    Add Range
+                  </button>
+
+                  <!-- Merge option -->
+                  <div class="merge-option">
+                    <input type="checkbox" id="merge-ranges-checkbox">
+                    <label for="merge-ranges-checkbox">Merge all ranges in one PDF file.</label>
                   </div>
                 </div>
 
-                <!-- Range inputs -->
-                <div id="range-input-section" class="range-input-section">
-                  <div class="range-row" data-range="1">
-                    <div class="range-row-header">
-                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M4 6h16M4 12h16M4 18h7" />
-                      </svg>
-                      Range 1
-                    </div>
-                    <div class="range-inputs">
-                      <label>from page</label>
-                      <input type="number" id="range-from-1" min="1" value="1">
-                      <label>to</label>
-                      <input type="number" id="range-to-1" min="1" value="1">
+                <!-- Extract mode content (visible when Pages tab active) -->
+                <div id="extract-sidebar-content" class="hidden">
+                  <div class="extract-mode-section">
+                    <label>Extract mode:</label>
+                    <div class="extract-mode-toggle">
+                      <button class="extract-mode-btn active" data-extract-mode="all">Extract all pages</button>
+                      <button class="extract-mode-btn" data-extract-mode="select">Select pages</button>
                     </div>
                   </div>
-                </div>
 
-                <!-- Add Range -->
-                <button id="add-range-btn" class="add-range-btn">
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                  </svg>
-                  Add Range
-                </button>
+                  <!-- Select pages range input (shown only in select mode) -->
+                  <div id="extract-select-options" class="extract-select-options hidden">
+                    <div class="extract-range-input-group">
+                      <label>Pages to extract:</label>
+                      <input type="text" id="extract-pages-input" class="extract-pages-input"
+                        placeholder="example: 1,5-8">
+                    </div>
 
-                <!-- Merge option -->
-                <div class="merge-option">
-                  <input type="checkbox" id="merge-ranges-checkbox">
-                  <label for="merge-ranges-checkbox">Merge all ranges in one PDF file.</label>
+                    <div class="extract-merge-option">
+                      <input type="checkbox" id="merge-extract-checkbox">
+                      <label for="merge-extract-checkbox">Merge extracted pages into one PDF file.</label>
+                    </div>
+                  </div>
+
+                  <div class="extract-info-box">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <p id="extract-info-text">Selected pages will be converted into separate PDF files. <strong
+                        id="extract-pdf-count">0 PDF</strong> will be created.</p>
+                  </div>
                 </div>
               </div>
             </div>

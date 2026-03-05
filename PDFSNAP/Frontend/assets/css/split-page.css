@@ -239,8 +239,8 @@
    Right Column: Options Sidebar
    ============================================ */
 .split-sidebar {
-  width: 300px;
-  min-width: 280px;
+  width: 340px;
+  min-width: 320px;
   flex-shrink: 0;
   background: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
@@ -564,6 +564,233 @@
 
 
 /* ============================================
+   Extract Mode: Page Grid & Checkmarks
+   ============================================ */
+.extract-pages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+}
+
+.extract-page-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  cursor: pointer;
+  transition: transform var(--transition-fast) var(--transition-ease);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2);
+}
+
+.extract-page-card:hover {
+  transform: translateY(-2px);
+}
+
+.extract-page-card.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-bg);
+}
+
+.extract-page-card canvas {
+  display: block;
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  background: white;
+  max-width: 140px;
+  width: 140px;
+  height: auto;
+}
+
+.extract-page-card .page-checkmark {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity var(--transition-fast) var(--transition-ease),
+    transform var(--transition-fast) var(--transition-ease);
+}
+
+.extract-page-card.selected .page-checkmark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.extract-page-card .extract-page-number {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}
+
+.extract-page-card.selected .extract-page-number {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ============================================
+   Extract Mode: Sidebar Controls
+   ============================================ */
+.extract-mode-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.extract-mode-section>label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-1);
+}
+
+.extract-mode-toggle {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.extract-mode-btn {
+  flex: 1;
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  background: transparent;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast) var(--transition-ease);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.extract-mode-btn:hover:not(.active) {
+  border-color: var(--color-text-tertiary);
+  color: var(--color-text-primary);
+}
+
+.extract-mode-btn.active {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-bg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.extract-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  margin-top: var(--spacing-3);
+}
+
+.extract-info-box svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  margin-top: 1px;
+}
+
+.extract-info-box p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.extract-info-box strong {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+/* Extract Select Options */
+.extract-select-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-3);
+}
+
+.extract-range-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.extract-range-input-group label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.extract-pages-input {
+  width: 100%;
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  transition: border-color var(--transition-fast) var(--transition-ease),
+    box-shadow var(--transition-fast) var(--transition-ease);
+}
+
+.extract-pages-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.extract-pages-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(var(--rgb-primary), 0.15);
+}
+
+.extract-merge-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  padding-top: var(--spacing-2);
+}
+
+.extract-merge-option input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.extract-merge-option label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+
+/* ============================================
    Responsive: Stack on narrow screens
    ============================================ */
 @media (max-width: 900px) {
@@ -590,5 +817,9 @@
 
   .split-sidebar {
     width: 100%;
+  }
+
+  .extract-pages-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   }
 }
